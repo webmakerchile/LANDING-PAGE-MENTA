@@ -16,3 +16,18 @@ export const insertUserSchema = createInsertSchema(users).pick({
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+export const contactMessageSchema = z.object({
+  name: z.string().min(2),
+  email: z.string().email(),
+  phone: z.string().optional(),
+  budget: z.string().optional(),
+  message: z.string().min(10),
+});
+
+export type ContactMessage = z.infer<typeof contactMessageSchema>;
+
+export interface StoredContactMessage extends ContactMessage {
+  id: string;
+  createdAt: Date;
+}

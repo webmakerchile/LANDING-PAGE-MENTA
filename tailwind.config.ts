@@ -81,6 +81,11 @@ export default {
           busy: "rgb(239 68 68)",
           offline: "rgb(156 163 175)",
         },
+        menta: {
+          blue: "hsl(var(--menta-blue) / <alpha-value>)",
+          green: "hsl(var(--menta-green) / <alpha-value>)",
+          terracotta: "hsl(var(--menta-terracotta) / <alpha-value>)",
+        },
       },
       fontFamily: {
         sans: ["var(--font-sans)"],
