@@ -1,0 +1,36 @@
+Para lograr que el Agente de Replit construya una Landing Page profesional en React, con la interactividad de las tarjetas y que además esté preparada para una futura migración a Shopify, necesitas un prompt que defina una arquitectura limpia y modular.
+
+Aquí tienes el prompt experto para Replit:
+
+Prompt para Replit (Arquitectura React + Preparación Shopify)
+Asunto: Desarrollo de Landing Page en React para Agencia Menta con integración de Créditos y Escalabilidad
+
+"Actúa como un Senior Frontend Developer. Necesito que desarrolles una Landing Page utilizando React y Tailwind CSS. La web debe replicar exactamente el diseño y la lógica de los archivos adjuntos (Menta Agencia).
+
+1. Estructura y Estética de la Landing:
+
+
+Sección de Servicios (Interactiva): Implementa una cuadrícula de colores sólidos (Azul, Verde, Terracota) con botones (+). Al hacer clic, debe dispararse un modal o pop-over con la información detallada de cada servicio (Ej: El texto de Branding sobre 'Proceso estratégico de construir...').
++1
+
+
+Secciones adicionales: Incluye el Hero con el eslogan 'Buscamos marcas dispuestas a explotar su potencial' , la sección de planes (Inicial, Intermedio, Profesional) , el área del equipo y el formulario de contacto.
++4
+
+Créditos: En el footer, debajo de la información de contacto, añade de forma elegante: 'Desarrollado por webmakerchile.com'.
+
+2. Preparación para Shopify (Arquitectura Modular):
+
+Como este diseño se migrará a Shopify en el futuro, necesito que el código sea altamente modular.
+
+Separa cada sección en componentes de React independientes (Hero.jsx, ServicesGrid.jsx, Pricing.jsx, ContactForm.jsx).
+
+Usa un archivo de configuración central (siteConfig.js) para manejar todos los textos, de modo que cuando se pase a Shopify, sea fácil conectar los campos de Metafields o Liquid a estos componentes.
+
+3. Escalabilidad (Blog y Futuro):
+
+Configura el enrutamiento básico con react-router-dom aunque sea una sola página, dejando preparada la ruta /blog para el futuro.
+
+Asegúrate de que el diseño sea Mobile-First y use Framer Motion para las transiciones de los modales de servicios, dándole un toque 'Premium'.
+
+4. Instrucción de Salida: Genera el código completo, asegúrate de que el formulario de contacto sea funcional (puedes usar un hook de estado simple) y coloca mis créditos en el pie de página."
