@@ -1,92 +1,91 @@
+import React from 'react';
 import { motion } from "framer-motion";
-import { Check, Star } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/lib/siteConfig";
 
 export function PricingPlans() {
-  const scrollToContact = () => {
-    const element = document.querySelector("#contacto");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+  const plans = [
+    {
+      title: "Plan inicial",
+      // Color Verde exacto del texto en la imagen
+      titleColor: "text-[#9CBFA7]", 
+      // Sube esta imagen a tu carpeta public
+      image: "/plan-inicial.png", 
+      features: [
+        "8 PUBLICACIONES MENSUALES CON SUBIDA DE HISTORIAS",
+        "GESTIÓN DE COMUNIDAD",
+        "PLANIFICACIÓN DE ESTRATEGIA Y CONTENIDO (CLIENTE ENVÍA MATERIAL AUDIOVISUAL)"
+      ]
+    },
+    {
+      title: "Plan intermedio",
+      // Color Azul exacto del texto en la imagen
+      titleColor: "text-[#AABFD6]", 
+      image: "/plan-intermedio.png", 
+      features: [
+        "12 PUBLICACIONES MENSUALES CON SUBIDA DE HISTORIAS",
+        "4 PUBLICIDADES",
+        "GESTIÓN DE COMUNIDAD",
+        "PLANIFICACIÓN DE ESTRATEGIA Y CONTENIDO",
+        "CREACIÓN DE CONTENIDO AUDIOVISUAL CON CELULAR."
+      ]
+    },
+    {
+      title: "Plan profesional",
+      // Color Rosado/Rojo exacto del texto en la imagen
+      titleColor: "text-[#E6A4B4]", 
+      image: "/plan-profesional.png", 
+      features: [
+        "12 PUBLICACIONES MENSUALES (6 REELS + 6 CARRUSELES) CON SUBIDA DE HISTORIAS",
+        "GESTIÓN DE COMUNIDAD",
+        "PLANIFICACIÓN DE ESTRATEGIA Y CONTENIDO",
+        "SERVICIO COMPLETO DE AUDIOVISUAL PROFESIONAL",
+        "CREACIÓN DE CONTENIDO Y EDICIÓN."
+      ]
     }
-  };
+  ];
 
   return (
-    <section id="planes" className="py-20 md:py-28">
+    <section id="planes" className="py-16 md:py-20 bg-background font-['Montserrat']">
       <div className="max-w-7xl mx-auto px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-12 md:mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4" data-testid="text-pricing-title">
-            Nuestros Planes
-          </h2>
-          <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">
-            Elige el plan que mejor se adapte a las necesidades de tu marca
-          </p>
-        </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6 md:gap-8">
-          {siteConfig.plans.map((plan, index) => (
+        <div className="grid md:grid-cols-3 gap-8">
+          {plans.map((plan, index) => (
             <motion.div
-              key={plan.id}
+              key={index}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
+              transition={{ delay: index * 0.2 }}
+              // Tarjeta blanca con bordes redondeados, sombra suave y padding exacto
+              className="bg-white rounded-[20px] p-8 pb-12 shadow-[0_4px_30px_rgba(0,0,0,0.06)] flex flex-col items-center text-center h-full hover:shadow-[0_10px_40px_rgba(0,0,0,0.1)] transition-shadow duration-300 border border-transparent"
             >
-              <Card
-                className={`h-full relative overflow-visible ${
-                  plan.highlighted
-                    ? "ring-2 ring-menta-green shadow-xl md:-translate-y-4"
-                    : ""
-                }`}
-                data-testid={`card-plan-${plan.id}`}
-              >
-                {plan.highlighted && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-menta-green text-white px-4 py-1 rounded-full text-sm font-medium flex items-center gap-1">
-                    <Star className="h-3 w-3 fill-current" />
-                    Recomendado
-                  </div>
-                )}
-                
-                <CardHeader className="pb-4">
-                  <CardTitle className="text-xl md:text-2xl font-bold text-center" data-testid={`text-plan-name-${plan.id}`}>
-                    {plan.name}
-                  </CardTitle>
-                </CardHeader>
-                
-                <CardContent className="space-y-6">
-                  <ul className="space-y-3">
-                    {plan.features.map((feature, featureIndex) => (
-                      <li key={featureIndex} className="flex items-start gap-3">
-                        <div className="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-menta-green/10 flex items-center justify-center">
-                          <Check className="h-3 w-3 text-menta-green" />
-                        </div>
-                        <span className="text-sm text-muted-foreground" data-testid={`text-feature-${plan.id}-${featureIndex}`}>
-                          {feature}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  
-                  <Button
-                    onClick={scrollToContact}
-                    className={`w-full ${
-                      plan.highlighted
-                        ? "bg-menta-green hover:bg-menta-green/90 text-white"
-                        : ""
-                    }`}
-                    variant={plan.highlighted ? "default" : "outline"}
-                    data-testid={`button-select-plan-${plan.id}`}
-                  >
-                    Consultar
-                  </Button>
-                </CardContent>
-              </Card>
+              {/* Espacio para la ilustración superior */}
+              <div className="mb-6 w-full flex justify-center items-end h-40">
+                <img 
+                  src={plan.image} 
+                  alt={plan.title} 
+                  className="max-h-full w-auto object-contain"
+                  onError={(e) => {
+                    // Placeholder por si falta la imagen
+                    e.currentTarget.style.display = 'none';
+                    e.currentTarget.parentElement.innerHTML = `<div class="w-full h-full bg-gray-50 rounded-lg flex items-center justify-center text-gray-300 text-xs">Ilustración ${plan.title}</div>`;
+                  }}
+                />
+              </div>
+
+              {/* Título del Plan: Fuente Bold, tamaño grande */}
+              <h3 className={`text-[28px] font-bold mb-8 ${plan.titleColor} tracking-tight`}>
+                {plan.title}
+              </h3>
+
+              {/* Lista de características: Sin bullets, uppercase, color gris oscuro */}
+              <div className="space-y-5 w-full text-left px-2">
+                {plan.features.map((feature, i) => (
+                  <p key={i} className="text-[#333333] text-[13px] font-medium leading-[1.6] uppercase">
+                    {feature}
+                  </p>
+                ))}
+              </div>
+
             </motion.div>
           ))}
         </div>

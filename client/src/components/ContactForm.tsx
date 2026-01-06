@@ -1,267 +1,154 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Send, Mail, Loader2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { useToast } from "@/hooks/use-toast";
 import { siteConfig } from "@/lib/siteConfig";
-import { useMutation } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
 
+// Esquema de validación simple
 const contactFormSchema = z.object({
-  name: z.string().min(2, "El nombre debe tener al menos 2 caracteres"),
-  email: z.string().email("Por favor ingresa un correo válido"),
+  name: z.string().min(2, "El nombre es requerido"),
+  email: z.string().email("Correo inválido"),
   phone: z.string().optional(),
   budget: z.string().optional(),
-  message: z.string().min(10, "El mensaje debe tener al menos 10 caracteres"),
+  message: z.string().min(5, "El mensaje es requerido"),
 });
 
 type ContactFormData = z.infer<typeof contactFormSchema>;
 
 export function ContactForm() {
-  const { toast } = useToast();
-  
   const form = useForm<ContactFormData>({
     resolver: zodResolver(contactFormSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      phone: "",
-      budget: "",
-      message: "",
-    },
-  });
-
-  const mutation = useMutation({
-    mutationFn: async (data: ContactFormData) => {
-      return apiRequest("POST", "/api/contact", data);
-    },
-    onSuccess: () => {
-      toast({
-        title: "Mensaje enviado",
-        description: "Nos pondremos en contacto contigo pronto.",
-      });
-      form.reset();
-    },
-    onError: () => {
-      toast({
-        title: "Error",
-        description: "No se pudo enviar el mensaje. Intenta de nuevo.",
-        variant: "destructive",
-      });
-    },
   });
 
   const onSubmit = (data: ContactFormData) => {
-    mutation.mutate(data);
+    console.log("Formulario enviado:", data);
+    // Aquí iría tu lógica de envío (API, EmailJS, etc.)
   };
 
   return (
-    <section id="contacto" className="py-20 md:py-28 bg-card">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="space-y-6"
-          >
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground" data-testid="text-contact-title">
-              {siteConfig.contact.title}
-            </h2>
-            
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6" data-testid="form-contact">
-                <div className="grid md:grid-cols-2 gap-4">
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{siteConfig.contact.formLabels.name}</FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="Tu nombre"
-                            {...field}
-                            className="h-12"
-                            data-testid="input-name"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{siteConfig.contact.formLabels.email}</FormLabel>
-                        <FormControl>
-                          <Input
-                            type="email"
-                            placeholder="tu@email.com"
-                            {...field}
-                            className="h-12"
-                            data-testid="input-email"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
+    <section id="contacto" className="relative py-24 md:py-32 font-['Montserrat'] bg-[#D0D9E6]">
 
-                <div className="grid md:grid-cols-2 gap-4">
-                  <FormField
-                    control={form.control}
-                    name="phone"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{siteConfig.contact.formLabels.phone}</FormLabel>
-                        <FormControl>
-                          <Input
-                            type="tel"
-                            placeholder="+56 9 1234 5678"
-                            {...field}
-                            className="h-12"
-                            data-testid="input-phone"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <FormField
-                    control={form.control}
-                    name="budget"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{siteConfig.contact.formLabels.budget}</FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="$100.000 - $500.000"
-                            {...field}
-                            className="h-12"
-                            data-testid="input-budget"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                </div>
+      {/* IMAGEN DE FONDO (NUBES) */}
+      {/* Debes subir la imagen de nubes como 'clouds-bg.jpg' a tu carpeta public */}
+      <div 
+        className="absolute inset-0 z-0 opacity-60 mix-blend-multiply"
+        style={{
+          backgroundImage: "url('/clouds-bg.jpg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      />
 
-                <FormField
-                  control={form.control}
-                  name="message"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{siteConfig.contact.formLabels.message}</FormLabel>
-                      <FormControl>
-                        <Textarea
-                          placeholder="Cuéntanos sobre tu proyecto..."
-                          {...field}
-                          className="min-h-32 resize-none"
-                          data-testid="textarea-message"
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+      {/* Contenedor del Formulario */}
+      <div className="relative z-10 max-w-5xl mx-auto px-6">
 
-                <Button
-                  type="submit"
-                  size="lg"
-                  disabled={mutation.isPending}
-                  className="w-full md:w-auto bg-menta-green hover:bg-menta-green/90 text-white font-semibold px-8"
-                  data-testid="button-submit"
-                >
-                  {mutation.isPending ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Enviando...
-                    </>
-                  ) : (
-                    <>
-                      <Send className="mr-2 h-4 w-4" />
-                      {siteConfig.contact.formLabels.submit}
-                    </>
-                  )}
-                </Button>
-              </form>
-            </Form>
-          </motion.div>
+        {/* Título Principal */}
+        <h2 className="text-[42px] md:text-[56px] font-bold text-[#1a1a1a] mb-12 tracking-tight text-center md:text-left">
+          Trabajemos en tu marca.
+        </h2>
 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="flex flex-col justify-center"
-          >
-            <div className="bg-gradient-to-br from-menta-green/10 via-menta-blue/10 to-menta-terracotta/10 rounded-2xl p-8 md:p-12 border border-border">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-14 h-14 rounded-xl bg-menta-green flex items-center justify-center">
-                  <Mail className="h-7 w-7 text-white" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground mb-1">Escríbenos</h3>
-                  <a
-                    href={`mailto:${siteConfig.contact.email}`}
-                    className="text-menta-green hover:underline"
-                    data-testid="link-email"
-                  >
-                    {siteConfig.contact.email}
-                  </a>
-                </div>
-              </div>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-10 max-w-4xl">
 
-              <div className="space-y-4 text-muted-foreground">
-                <p>
-                  Estamos listos para escuchar tus ideas y ayudarte a convertirlas en realidad.
-                </p>
-                <p>
-                  Responderemos a tu mensaje en un máximo de 24 horas hábiles.
-                </p>
-              </div>
-
-              <div className="mt-8 pt-8 border-t border-border">
-                <div className="flex items-center gap-4">
-                  <div className="flex -space-x-2">
-                    {[1, 2, 3].map((i) => (
-                      <div
-                        key={i}
-                        className="w-10 h-10 rounded-full bg-gradient-to-br from-menta-green to-menta-blue border-2 border-background flex items-center justify-center text-white text-xs font-bold"
-                      >
-                        M
-                      </div>
-                    ))}
-                  </div>
-                  <p className="text-sm text-muted-foreground">
-                    Nuestro equipo está listo para ayudarte
-                  </p>
-                </div>
-              </div>
+          {/* Fila 1: Nombre y Correo */}
+          <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
+            <div className="space-y-2">
+              <label className="block text-[13px] font-bold text-[#1a1a1a] uppercase tracking-wider">
+                NOMBRE
+              </label>
+              <input 
+                {...form.register("name")}
+                type="text" 
+                className="w-full bg-transparent border-b border-[#1a1a1a] py-2 text-[#1a1a1a] focus:outline-none focus:border-[#A34343] transition-colors"
+              />
             </div>
-          </motion.div>
+
+            <div className="space-y-2">
+              <label className="block text-[13px] font-bold text-[#1a1a1a] uppercase tracking-wider">
+                *CORREO
+              </label>
+              <input 
+                {...form.register("email")}
+                type="email" 
+                required
+                className="w-full bg-transparent border-b border-[#1a1a1a] py-2 text-[#1a1a1a] focus:outline-none focus:border-[#A34343] transition-colors"
+              />
+            </div>
+          </div>
+
+          {/* Fila 2: Teléfono y Presupuesto */}
+          <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
+            <div className="space-y-2">
+              <label className="block text-[13px] font-bold text-[#1a1a1a] uppercase tracking-wider">
+                TELÉFONO
+              </label>
+              <input 
+                {...form.register("phone")}
+                type="tel" 
+                className="w-full bg-transparent border-b border-[#1a1a1a] py-2 text-[#1a1a1a] focus:outline-none focus:border-[#A34343] transition-colors"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="block text-[13px] font-bold text-[#1a1a1a] uppercase tracking-wider">
+                PRESUPUESTO (OPCIONAL)
+              </label>
+              <input 
+                {...form.register("budget")}
+                type="text" 
+                className="w-full bg-transparent border-b border-[#1a1a1a] py-2 text-[#1a1a1a] focus:outline-none focus:border-[#A34343] transition-colors"
+              />
+            </div>
+          </div>
+
+          {/* Fila 3: Mensaje (Caja Grande) */}
+          <div className="space-y-2">
+            <label className="block text-[13px] font-bold text-[#1a1a1a] uppercase tracking-wider">
+              MENSAJE
+            </label>
+            <textarea 
+              {...form.register("message")}
+              rows={5}
+              className="w-full bg-transparent border border-[#1a1a1a] p-3 text-[#1a1a1a] focus:outline-none focus:border-[#A34343] transition-colors resize-none"
+            />
+          </div>
+
+          {/* Botón de Enviar (Alineado a la derecha) */}
+          <div className="flex justify-end pt-4">
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              type="submit"
+              className="bg-[#B5C7D3] border border-[#1a1a1a] text-[#1a1a1a] px-12 py-3 text-[14px] font-bold uppercase tracking-widest hover:bg-[#A34343] hover:text-white transition-all shadow-sm"
+            >
+              ENVIAR
+            </motion.button>
+          </div>
+
+        </form>
+
+        {/* Botón Flotante de WhatsApp (Izquierda) y Footer Rojo */}
+        {/* Esto se maneja mejor en el componente Footer global, pero aquí está el botón verde si lo quieres fijo */}
+        <div className="fixed bottom-6 left-6 z-50">
+           <a 
+             href="https://wa.me/56912345678" 
+             target="_blank" 
+             className="w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
+           >
+             <svg width="30" height="30" viewBox="0 0 24 24" fill="white">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.995.551 1.95.842 3.29.842l.004-.001c3.181 0 5.767-2.587 5.768-5.767s-2.587-5.767-5.766-5.767zm6.307 9.873c-.22.613-1.077 1.135-1.488 1.178-.363.039-.817.159-2.827-.674-1.29-.534-2.128-1.841-2.259-2.016-.131-.176-1.076-1.433-1.076-2.733 0-1.299.68-1.938.922-2.203.204-.225.545-.281.725-.281.18 0 .361.002.518.006.166.004.389-.063.606.458.225.544.763 1.868.83 2.003.067.135.112.292.01.46-.101.168-.157.269-.303.437-.134.157-.281.349-.123.618.399.685 1.071 1.485 1.938 2.257.653.582 1.205.795 1.631 1.009.28.14.654.123.896-.134.292-.309 1.246-1.45 1.583-1.944.337-.494.674-.415 1.123-.247.449.169 2.852 1.344 3.346 1.591.494.247.83.371.942.562.112.191.112 1.111-.108 1.724z"/>
+             </svg>
+           </a>
         </div>
       </div>
+
+      {/* Footer Rojo Inferior */}
+      <div className="absolute bottom-0 w-full bg-[#A34343] py-3 text-center">
+         <a href={`mailto:${siteConfig.contact.email}`} className="text-[#1a1a1a] font-bold text-sm tracking-wide">
+            {siteConfig.contact.email}
+         </a>
+      </div>
+
     </section>
   );
 }

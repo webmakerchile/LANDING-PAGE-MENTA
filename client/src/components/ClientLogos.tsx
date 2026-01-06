@@ -1,45 +1,43 @@
 import { motion } from "framer-motion";
-import { Building2 } from "lucide-react";
 import { siteConfig } from "@/lib/siteConfig";
 
-const placeholderClients = [
-  "Cliente 1",
-  "Cliente 2",
-  "Cliente 3",
-  "Cliente 4",
-  "Cliente 5",
-  "Cliente 6",
-];
+// Generamos 18 placeholders para simular la grilla de la imagen (3 filas de 6)
+const clients = Array.from({ length: 18 }).map((_, i) => i);
 
 export function ClientLogos() {
   return (
-    <section className="py-16 md:py-24">
+    <section className="py-24 bg-white font-['Montserrat']">
       <div className="max-w-7xl mx-auto px-6">
+
+        {/* Título: Grande, oscuro y centrado */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="text-center mb-16"
         >
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground" data-testid="text-clients-title">
+          <h2 className="text-[32px] md:text-[42px] font-bold text-[#1a1a1a] leading-tight">
             {siteConfig.clientsSection.title}
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-3 md:grid-cols-6 gap-6 md:gap-8">
-          {placeholderClients.map((client, index) => (
+        {/* Grid de Logos: Limpio, sin bordes, solo los logotipos flotando */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-12 gap-y-16 items-center justify-items-center opacity-80">
+          {clients.map((client, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.05 }}
-              className="flex items-center justify-center p-4 md:p-6 rounded-xl bg-card border border-border transition-all duration-300 group hover:border-menta-green/30"
-              data-testid={`logo-client-${index}`}
+              className="w-full flex items-center justify-center grayscale hover:grayscale-0 transition-all duration-300 hover:opacity-100 group"
             >
-              <div className="flex flex-col items-center gap-2 opacity-40 group-hover:opacity-70 transition-opacity">
-                <Building2 className="h-8 w-8 md:h-10 md:w-10 text-muted-foreground" />
-                <span className="text-xs text-muted-foreground hidden md:block">{client}</span>
+              {/* PLACEHOLDER PARA LOGO:
+                 Aquí debes reemplazar este <div> por tu etiqueta <img> real.
+                 Ejemplo: <img src={`/logos/client-${index}.png`} alt="Cliente" className="max-h-12 w-auto object-contain" />
+              */}
+              <div className="h-8 w-32 bg-gray-200/50 rounded flex items-center justify-center group-hover:bg-gray-200 transition-colors">
+                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">LOGO {index + 1}</span>
               </div>
             </motion.div>
           ))}

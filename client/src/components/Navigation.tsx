@@ -1,20 +1,8 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/lib/siteConfig";
+import React, { useState } from 'react';
+import { Instagram, Menu, X } from 'lucide-react';
 
 export function Navigation() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
@@ -25,82 +13,65 @@ export function Navigation() {
   };
 
   return (
-    <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-background/95 backdrop-blur-md shadow-md"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          <motion.a
-            href="#home"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection("#home");
-            }}
-            className="text-xl md:text-2xl font-bold text-menta-green"
-            whileHover={{ scale: 1.02 }}
-            data-testid="link-logo"
-          >
-            MENTA
-          </motion.a>
-
-          <nav className="hidden lg:flex items-center gap-1">
-            {siteConfig.navigation.map((item) => (
-              <Button
-                key={item.label}
-                variant="ghost"
-                size="sm"
-                onClick={() => scrollToSection(item.href)}
-                className="text-sm font-medium"
-                data-testid={`link-nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
-              >
-                {item.label}
-              </Button>
-            ))}
-          </nav>
-
-          <Button
-            variant="ghost"
-            size="icon"
-            className="lg:hidden"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            data-testid="button-mobile-menu"
-            aria-label={isMobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
-          >
-            {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </Button>
-        </div>
+    <header className="w-full font-sans fixed top-0 z-50 bg-white">
+      {/* 1. Franja Superior (Banner de Anuncio)  */}
+      <div className="w-full bg-[#B5C7D3] py-2 text-center">
+        <p className="text-[10px] md:text-xs font-bold tracking-widest text-[#1a1a1a]">
+          BUSCAMOS MARCAS DISPUESTAS 
+          <span className="ml-1 bg-[#A34343] text-white px-3 py-1 rounded-full italic inline-block">
+            A EXPLOTAR SU POTENCIAL 
+          </span>
+        </p>
       </div>
 
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-background/95 backdrop-blur-md border-t"
-          >
-            <nav className="flex flex-col p-4 gap-2">
-              {siteConfig.navigation.map((item) => (
-                <Button
-                  key={item.label}
-                  variant="ghost"
-                  onClick={() => scrollToSection(item.href)}
-                  className="w-full justify-start text-sm font-medium"
-                  data-testid={`link-mobile-nav-${item.label.toLowerCase().replace(/\s+/g, "-")}`}
-                >
-                  {item.label}
-                </Button>
-              ))}
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+      {/* 2. Navegación Principal */}
+      <nav className="flex items-center justify-between px-6 md:px-12 py-4 bg-white border-b border-gray-100">
+
+        {/* Logo y Slogan  */}
+        <div className="flex flex-col cursor-pointer" onClick={() => scrollToSection('#home')}>
+          <h1 className="text-3xl md:text-4xl font-bold text-[#B2C9AD] leading-none tracking-tight">
+            Menta. 
+          </h1>
+          <span className="text-[8px] uppercase tracking-[0.2em] text-[#B2C9AD] mt-1 font-medium">
+            Pensamos distinto, creamos mejor.
+          </span>
+        </div>
+
+        {/* Menú Centrado (Desktop)  */}
+        <ul className="hidden lg:flex items-center gap-8 text-[12px] font-bold text-[#2d2d2d] tracking-wider">
+          <li onClick={() => scrollToSection('#home')} className="cursor-pointer hover:text-gray-500 transition-colors">HOME </li>
+          <li onClick={() => scrollToSection('#planes')} className="cursor-pointer hover:text-gray-500 transition-colors">PLANES </li>
+          <li onClick={() => scrollToSection('#servicios')} className="cursor-pointer hover:text-gray-500 transition-colors">SERVICIOS </li>
+          <li onClick={() => scrollToSection('#nosotros')} className="cursor-pointer hover:text-gray-500 transition-colors">NOSOTROS </li>
+          <li onClick={() => scrollToSection('#contacto')} className="cursor-pointer hover:text-[#A34343] transition-colors border-b-2 border-transparent hover:border-[#1a1a1a]">
+            TRABAJEMOS JUNTOS 
+          </li>
+        </ul>
+
+        {/* Redes Sociales e Icono Mobile */}
+        <div className="flex items-center gap-4">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-black hover:opacity-70 transition-opacity">
+            <Instagram size={24} strokeWidth={1.5} />
+          </a>
+          {/* Botón Hamburguesa para Mobile */}
+          <button className="lg:hidden" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+            {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Menú Mobile Desplegable */}
+      {isMobileMenuOpen && (
+        <div className="lg:hidden bg-white w-full py-4 px-6 border-b shadow-lg animate-in slide-in-from-top">
+          <ul className="flex flex-col gap-4 text-sm font-bold tracking-widest text-[#2d2d2d]">
+            <li onClick={() => scrollToSection('#home')}>HOME</li>
+            <li onClick={() => scrollToSection('#planes')}>PLANES</li>
+            <li onClick={() => scrollToSection('#servicios')}>SERVICIOS</li>
+            <li onClick={() => scrollToSection('#nosotros')}>NOSOTROS</li>
+            <li onClick={() => scrollToSection('#contacto')}>TRABAJEMOS JUNTOS</li>
+          </ul>
+        </div>
+      )}
+    </header>
   );
 }

@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Pattaya&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -43,9 +45,12 @@
   --chart-3: 25 75% 45%;
   --chart-4: 280 65% 40%;
   --chart-5: 45 70% 40%;
-  --font-sans: Open Sans, sans-serif;
+
+  /* UPDATED FONT FAMILY FOR MENTA */
+  --font-sans: "Montserrat", sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
+
   --radius: .5rem;
   --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.02);
   --shadow-xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.03);
@@ -182,6 +187,7 @@
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    font-family: var(--font-sans);
   }
 }
 
