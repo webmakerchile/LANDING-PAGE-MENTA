@@ -19,7 +19,7 @@ export function PricingPlans() {
       title: "Plan intermedio",
       // Color Azul exacto del texto en la imagen
       titleColor: "text-[#AABFD6]", 
-      image: "/plan-intermedio.png", 
+      image: "/intermedio.webp", 
       features: [
         "12 PUBLICACIONES MENSUALES CON SUBIDA DE HISTORIAS",
         "4 PUBLICIDADES",

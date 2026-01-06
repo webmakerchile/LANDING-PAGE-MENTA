@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { MessageCircle } from "lucide-react"; // Usaremos esto como icono de chat/WhatsApp
 import { siteConfig } from "@/lib/siteConfig";
 
 export function AgencyDescription() {
@@ -66,29 +65,6 @@ export function AgencyDescription() {
             </motion.div>
           </motion.div>
         </div>
-
-        {/* BOTÓN INFERIOR: WHATSAPP */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4 }}
-          className="mt-24 flex justify-center"
-        >
-          <a 
-            href="https://wa.me/56912345678" // Reemplaza con el número real
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group bg-white hover:bg-[#fafafa] text-[#1a1a1a] px-8 py-4 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-gray-100 flex items-center gap-4 transition-all duration-300 hover:-translate-y-1"
-          >
-            <div className="w-10 h-10 bg-[#25D366] rounded-full flex items-center justify-center text-white group-hover:scale-110 transition-transform">
-              <MessageCircle size={24} fill="white" className="text-white" />
-            </div>
-            <span className="text-[20px] font-bold tracking-tight">
-              ¿Trabajamos en tu marca?
-            </span>
-          </a>
-        </motion.div>
 
       </div>
     </section>

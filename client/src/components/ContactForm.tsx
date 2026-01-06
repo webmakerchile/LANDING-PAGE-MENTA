@@ -30,7 +30,6 @@ export function ContactForm() {
     <section id="contacto" className="relative py-24 md:py-32 font-['Montserrat'] bg-[#D0D9E6]">
 
       {/* IMAGEN DE FONDO (NUBES) */}
-      {/* Debes subir la imagen de nubes como 'clouds-bg.jpg' a tu carpeta public */}
       <div 
         className="absolute inset-0 z-0 opacity-60 mix-blend-multiply"
         style={{
@@ -114,7 +113,7 @@ export function ContactForm() {
           </div>
 
           {/* Botón de Enviar (Alineado a la derecha) */}
-          <div className="flex justify-end pt-4">
+          <div className="flex justify-end pt-4 pb-12 md:pb-0">
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
@@ -126,20 +125,6 @@ export function ContactForm() {
           </div>
 
         </form>
-
-        {/* Botón Flotante de WhatsApp (Izquierda) y Footer Rojo */}
-        {/* Esto se maneja mejor en el componente Footer global, pero aquí está el botón verde si lo quieres fijo */}
-        <div className="fixed bottom-6 left-6 z-50">
-           <a 
-             href="https://wa.me/56912345678" 
-             target="_blank" 
-             className="w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
-           >
-             <svg width="30" height="30" viewBox="0 0 24 24" fill="white">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.995.551 1.95.842 3.29.842l.004-.001c3.181 0 5.767-2.587 5.768-5.767s-2.587-5.767-5.766-5.767zm6.307 9.873c-.22.613-1.077 1.135-1.488 1.178-.363.039-.817.159-2.827-.674-1.29-.534-2.128-1.841-2.259-2.016-.131-.176-1.076-1.433-1.076-2.733 0-1.299.68-1.938.922-2.203.204-.225.545-.281.725-.281.18 0 .361.002.518.006.166.004.389-.063.606.458.225.544.763 1.868.83 2.003.067.135.112.292.01.46-.101.168-.157.269-.303.437-.134.157-.281.349-.123.618.399.685 1.071 1.485 1.938 2.257.653.582 1.205.795 1.631 1.009.28.14.654.123.896-.134.292-.309 1.246-1.45 1.583-1.944.337-.494.674-.415 1.123-.247.449.169 2.852 1.344 3.346 1.591.494.247.83.371.942.562.112.191.112 1.111-.108 1.724z"/>
-             </svg>
-           </a>
-        </div>
       </div>
 
       {/* Footer Rojo Inferior */}
