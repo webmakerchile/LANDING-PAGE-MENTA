@@ -50,7 +50,7 @@ export function AgencyDescription() {
           >
             {/* Debes recortar la estatua de tu imagen original y subirla como 'agency-statue.png' */}
             <img 
-              src="/agency-statue.png" 
+              src="/agency-statue.webp" 
               alt="Estrategia y Diseño Menta" 
               className="w-full max-w-[450px] object-contain drop-shadow-xl"
             />

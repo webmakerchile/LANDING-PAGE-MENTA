@@ -9,7 +9,7 @@ const teamMembers = [
     subrole: "Creatividad estratégica",
     details: ["EXPERTA EN MARKETING GROWTH", "Colaboración efectiva", "Análisis de marca"],
     alignment: "right", // Texto a la izquierda, Imagen a la derecha
-    image: "/team-isidora.png"
+    image: "/team-isidora.webp"
   },
   {
     id: "javiera",
@@ -18,7 +18,7 @@ const teamMembers = [
     subrole: "",
     details: ["Especialidad en área creativa", "Análisis de marca & creación de contenido"],
     alignment: "left", // Imagen a la izquierda, Texto a la derecha
-    image: "/team-javiera.png"
+    image: "/team-javiera.webp"
   },
   {
     id: "victor",
@@ -27,7 +27,7 @@ const teamMembers = [
     subrole: "",
     details: ["Creación & edición de material audiovisual"],
     alignment: "right",
-    image: "/team-victor.png"
+    image: "/team-victor.webp"
   },
   {
     id: "lukas",
@@ -36,7 +36,7 @@ const teamMembers = [
     subrole: "",
     details: ["Especialidad en publicidad, grabación y edición de vídeo, animación 2D"],
     alignment: "left",
-    image: "/team-lukas.png"
+    image: "/team-lukas.webp"
   }
 ];
 

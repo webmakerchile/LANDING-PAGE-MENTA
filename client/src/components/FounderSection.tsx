@@ -16,21 +16,16 @@ export function FounderSection() {
             transition={{ duration: 0.8 }}
             className="relative h-[500px] flex items-end justify-center lg:justify-start"
           >
-            {/* Decoración: Flor detrás (Placeholder para tu imagen 'flower.png') */}
+            {/* Decoración: Flor detrás */}
             <div className="absolute top-10 left-10 w-40 h-40 opacity-80 z-0 rotate-[-15deg]">
-               {/* Si tienes la flor, descomenta esto: 
-               <img src="/flower-decoration.png" alt="Flor" className="w-full h-full object-contain" />
-               */}
-               {/* SVG Placeholder de la flor si no tienes imagen */}
                <svg viewBox="0 0 100 100" className="w-full h-full fill-[#FFF5F5]">
                  <path d="M50 0 C60 20 80 20 100 50 C80 80 60 80 50 100 C40 80 20 80 0 50 C20 20 40 20 50 0 Z" />
                </svg>
             </div>
 
             {/* FOTO PRINCIPAL: Isidora escribiendo */}
-            {/* Nota: Necesitas una foto recortada (PNG transparente) de la fundadora mirando hacia abajo */}
             <img 
-              src="/founder-isidora.png" 
+              src="/fundadora.webp" 
               alt="Isidora Fundadora" 
               className="relative z-10 max-h-full object-contain drop-shadow-2xl"
               style={{ maskImage: 'linear-gradient(to bottom, black 80%, transparent 100%)' }}
