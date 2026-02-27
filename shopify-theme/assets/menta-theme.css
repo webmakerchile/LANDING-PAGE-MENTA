@@ -996,6 +996,26 @@ ul {
   object-fit: contain;
 }
 
+.menta-clients__desktop-only {
+  display: none;
+}
+
+.menta-clients__mobile-only {
+  display: block;
+  max-width: 384px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .menta-clients__desktop-only {
+    display: block;
+  }
+
+  .menta-clients__mobile-only {
+    display: none;
+  }
+}
+
 @media (min-width: 768px) {
   .menta-clients__grid {
     grid-template-columns: repeat(3, 1fr);

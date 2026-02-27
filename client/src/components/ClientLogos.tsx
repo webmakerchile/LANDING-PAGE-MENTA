@@ -26,8 +26,14 @@ export function ClientLogos() {
           <img 
             src="/logos-clientes.jpg" 
             alt="Marcas que han confiado en nuestra agencia" 
-            className="w-full max-w-5xl object-contain"
-            data-testid="img-client-logos"
+            className="hidden md:block w-full max-w-5xl object-contain"
+            data-testid="img-client-logos-desktop"
+          />
+          <img 
+            src="/logos-clientes-mobile.png" 
+            alt="Marcas que han confiado en nuestra agencia" 
+            className="block md:hidden w-full max-w-sm object-contain"
+            data-testid="img-client-logos-mobile"
           />
         </motion.div>
       </div>

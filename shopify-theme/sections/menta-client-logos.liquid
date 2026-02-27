@@ -10,14 +10,29 @@
         <img
           src="{{ section.settings.logos_image | image_url: width: 1200 }}"
           alt="{{ section.settings.title }}"
-          class="menta-clients__all-logos"
+          class="menta-clients__all-logos menta-clients__desktop-only"
           loading="lazy"
         >
       {% else %}
         <img
           src="{{ 'logos-clientes.jpg' | asset_url }}"
           alt="{{ section.settings.title }}"
-          class="menta-clients__all-logos"
+          class="menta-clients__all-logos menta-clients__desktop-only"
+          loading="lazy"
+        >
+      {% endif %}
+      {% if section.settings.logos_image_mobile != blank %}
+        <img
+          src="{{ section.settings.logos_image_mobile | image_url: width: 600 }}"
+          alt="{{ section.settings.title }}"
+          class="menta-clients__all-logos menta-clients__mobile-only"
+          loading="lazy"
+        >
+      {% else %}
+        <img
+          src="{{ 'logos-clientes-mobile.png' | asset_url }}"
+          alt="{{ section.settings.title }}"
+          class="menta-clients__all-logos menta-clients__mobile-only"
           loading="lazy"
         >
       {% endif %}
@@ -39,7 +54,12 @@
     {
       "type": "image_picker",
       "id": "logos_image",
-      "label": "Imagen con todos los logos"
+      "label": "Imagen logos (escritorio)"
+    },
+    {
+      "type": "image_picker",
+      "id": "logos_image_mobile",
+      "label": "Imagen logos (teléfono)"
     }
   ]
 }
