@@ -112,6 +112,7 @@
             "role": "DISEÑO INTEGRAL",
             "subrole": "Creatividad estratégica",
             "details": "EXPERTA EN MARKETING GROWTH\nColaboración efectiva\nAnálisis de marca",
+            "fallback_asset": "team-isidora.webp",
             "alignment": "right"
           }
         },
@@ -122,6 +123,7 @@
             "role": "DISEÑADORA GRÁFICA PROFESIONAL",
             "subrole": "",
             "details": "Especialidad en área creativa\nAnálisis de marca & creación de contenido",
+            "fallback_asset": "team-javiera.webp",
             "alignment": "left"
           }
         },
@@ -132,6 +134,7 @@
             "role": "ÁREA AUDIOVISUAL",
             "subrole": "",
             "details": "Creación & edición de material audiovisual",
+            "fallback_asset": "team-victor.webp",
             "alignment": "right"
           }
         },
@@ -142,6 +145,7 @@
             "role": "COMUNICADOR AUDIOVISUAL & FOTÓGRAFO",
             "subrole": "",
             "details": "Especialidad en publicidad, grabación y edición de vídeo, animación 2D",
+            "fallback_asset": "team-lukas.webp",
             "alignment": "left"
           }
         }
