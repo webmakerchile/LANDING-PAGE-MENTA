@@ -59,7 +59,7 @@ export function Footer() {
           >
             <h4 className="font-semibold mb-4">Servicios</h4>
             <ul className="space-y-2">
-              {siteConfig.services.slice(0, 5).map((service) => (
+              {siteConfig.services.map((service) => (
                 <li key={service.id}>
                   <button
                     onClick={() => scrollToSection("#servicios")}

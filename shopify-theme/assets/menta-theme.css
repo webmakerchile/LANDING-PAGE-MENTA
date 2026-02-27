@@ -510,8 +510,8 @@ ul {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .menta-services__card--wide {
-    grid-column: span 2;
+  .menta-services__card--full {
+    grid-column: span 3;
   }
 }
 

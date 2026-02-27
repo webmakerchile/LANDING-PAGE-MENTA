@@ -54,17 +54,17 @@
             "question": "¿Quieres alcanzar una identidad de marca fuerte y reconocida?",
             "description": "Proceso estratégico de construir, gestionar y desarrollar una marca...",
             "color": "#B5C7D3",
-            "span_two": false
+            "span_full": false
           }
         },
         "web": {
           "type": "service",
           "settings": {
-            "title": "DISEÑO WEB",
+            "title": "CREACIÓN Y DISEÑO WEB",
             "question": "¿Te imaginas una página web que materialice tu visión?",
             "description": "Creamos experiencias digitales excepcionales...",
             "color": "#B2C9AD",
-            "span_two": false
+            "span_full": false
           }
         },
         "redes": {
@@ -74,31 +74,21 @@
             "question": "¿Quieres que tu marca brille en redes sociales?",
             "description": "Gestionamos tus redes sociales de manera integral...",
             "color": "#A34343",
-            "span_two": false
+            "span_full": false
           }
         },
-        "estrategia": {
+        "metaads": {
           "type": "service",
           "settings": {
-            "title": "ESTRATEGIA",
-            "question": "¿Quieres alcanzar tus objetivos de marca?",
-            "description": "Diseñamos estrategias digitales completas...",
-            "color": "#A34343",
-            "span_two": false
-          }
-        },
-        "leads": {
-          "type": "service",
-          "settings": {
-            "title": "GENERACIÓN DE LEADS",
-            "question": "¿Te imaginas una página web que materialice tu visión?",
-            "description": "Implementamos campañas de generación de leads...",
+            "title": "META ADS",
+            "question": "¿Quieres maximizar el alcance de tu marca con publicidad efectiva?",
+            "description": "Gestionamos campañas publicitarias en Meta (Facebook e Instagram) para alcanzar a tu audiencia ideal con estrategias optimizadas que generan resultados medibles.",
             "color": "#B5C7D3",
-            "span_two": true
+            "span_full": true
           }
         }
       },
-      "block_order": ["branding", "web", "redes", "estrategia", "leads"]
+      "block_order": ["branding", "web", "redes", "metaads"]
     },
     "agency": {
       "type": "menta-agency-description",

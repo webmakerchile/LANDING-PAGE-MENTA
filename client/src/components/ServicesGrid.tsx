@@ -28,9 +28,8 @@ export function ServicesGrid() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.1 }}
-            // Lógica de expansión: Si es 'leads', ocupa 2 columnas (md:col-span-2)
             className={`${colorClasses[service.color]} 
-              ${service.id === 'leads' ? 'md:col-span-2' : 'md:col-span-1'} 
+              ${service.id === 'metaads' ? 'md:col-span-3' : 'md:col-span-1'} 
               relative h-[300px] flex flex-col items-center justify-center p-8 text-center cursor-pointer transition-all duration-300 hover:brightness-105 hover:z-10`}
             onClick={() => setSelectedService(service)}
           >

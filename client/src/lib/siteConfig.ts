@@ -62,36 +62,29 @@ export const siteConfig = {
       title: "BRANDING",
       question: "¿Quieres alcanzar una identidad de marca fuerte y reconocida?",
       description:
-        "Proceso estratégico de construir, gestionar y desarrollar una marca...", // (Texto completo igual)
-      color: "blue", // AZUL
+        "Proceso estratégico de construir, gestionar y desarrollar una marca...",
+      color: "blue",
     },
     {
       id: "web",
-      title: "DISEÑO WEB",
+      title: "CREACIÓN Y DISEÑO WEB",
       question: "¿Te imaginas una página web que materialice tu visión?",
-      description: "Creamos experiencias digitales excepcionales...", // (Texto completo igual)
-      color: "green", // VERDE
+      description: "Creamos experiencias digitales excepcionales...",
+      color: "green",
     },
     {
       id: "redes",
       title: "GESTIÓN DE REDES",
       question: "¿Quieres que tu marca brille en redes sociales?",
-      description: "Gestionamos tus redes sociales de manera integral...", // (Texto completo igual)
-      color: "terracotta", // ROJO
+      description: "Gestionamos tus redes sociales de manera integral...",
+      color: "terracotta",
     },
     {
-      id: "estrategia",
-      title: "ESTRATEGIA", // (Título corto como en la imagen)
-      question: "¿Quieres alcanzar tus objetivos de marca?",
-      description: "Diseñamos estrategias digitales completas...", // (Texto completo igual)
-      color: "terracotta", // ROJO (Corregido según imagen)
-    },
-    {
-      id: "leads",
-      title: "GENERACIÓN DE LEADS",
-      question: "¿Te imaginas una página web que materialice tu visión?", // (Texto visible en imagen)
-      description: "Implementamos campañas de generación de leads...", // (Texto completo igual)
-      color: "blue", // AZUL (Corregido según imagen, ocupa 2 espacios)
+      id: "metaads",
+      title: "META ADS",
+      question: "¿Quieres maximizar el alcance de tu marca con publicidad efectiva?",
+      description: "Gestionamos campañas publicitarias en Meta (Facebook e Instagram) para alcanzar a tu audiencia ideal con estrategias optimizadas que generan resultados medibles.",
+      color: "blue",
     },
   ],
 
