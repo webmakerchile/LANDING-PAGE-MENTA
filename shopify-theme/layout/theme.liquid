@@ -16,7 +16,12 @@
 </head>
 <body class="font-montserrat antialiased">
 
+  {% section 'menta-navigation' %}
+
   {{ content_for_layout }}
+
+  {% section 'menta-footer' %}
+  {% section 'menta-whatsapp' %}
 
   {{ 'menta-theme.js' | asset_url | script_tag }}
 </body>

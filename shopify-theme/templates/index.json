@@ -1,12 +1,16 @@
 {
   "sections": {
-    "navigation": {
-      "type": "menta-navigation",
-      "settings": {}
-    },
     "hero": {
       "type": "menta-hero",
-      "settings": {}
+      "settings": {
+        "headline": "Menta Agencia, un grupo de apasionados por refrescar marcas!",
+        "paragraph_1": "ha demostrado ser líder en marketing digital con una sólida experiencia en la transformación de ideas en experiencias digitales excepcionales.",
+        "paragraph_2": "Somos socio estratégico comprometido con el crecimiento de las empresas, aportando pasión, creatividad y experiencia para lograr un éxito sostenible en el dinámico entorno digital.",
+        "cta_text": "Empecemos a escribir tu historia de éxito",
+        "banner_title": "Sabemos que buscas una agencia digital que vea tu publicidad",
+        "banner_paragraph_1": "Nos especializamos en marketing digital y publicidad creativa, por ello te ayudaremos a desarrollar estrategias innovadoras que capten la atención de tu audiencia.",
+        "banner_paragraph_2": "Contáctanos para llevar tu marca al siguiente nivel con soluciones de marketing efectivas y creativas, que puedas medir con resultados tangibles."
+      }
     },
     "pricing": {
       "type": "menta-pricing",
@@ -98,11 +102,18 @@
     },
     "agency": {
       "type": "menta-agency-description",
-      "settings": {}
+      "settings": {
+        "title": "¿Qué es una agencia de diseño y marketing digital?",
+        "paragraph_1": "Una agencia de diseño y marketing digital es una empresa especializada que crea y ejecuta estrategias online para potenciar la presencia de otras marcas en internet.",
+        "paragraph_2": "Combina creatividad visual (diseño de marca, web) con tácticas de mercado (SEO, redes sociales, publicidad pagada, email marketing) para aumentar visibilidad, atraer clientes y generar ventas, todo medido en tiempo real para optimizar resultados.",
+        "paragraph_3": "Una parte fundamental de su labor es el análisis de resultados y la optimización de estrategias, utilizando métricas para medir el impacto de cada acción y ajustar las tácticas según los objetivos de cada negocio."
+      }
     },
     "team": {
       "type": "menta-team",
-      "settings": {},
+      "settings": {
+        "title": "EQUIPO MENTA"
+      },
       "blocks": {
         "member-1": {
           "type": "member",
@@ -149,29 +160,28 @@
     },
     "founder": {
       "type": "menta-founder",
-      "settings": {}
+      "settings": {
+        "subtitle": "Sobre la fundadora",
+        "name": "Isidora",
+        "bio_paragraph_1": "ha demostrado ser líder en marketing digital con una sólida experiencia en la transformación de ideas en experiencias digitales excepcionales.",
+        "bio_paragraph_2": "Somos socio estratégico comprometido con el crecimiento de las empresas, aportando pasión, creatividad y experiencia para lograr un éxito sostenible en el dinámico entorno digital."
+      }
     },
     "clients": {
       "type": "menta-client-logos",
-      "settings": {}
+      "settings": {
+        "title": "Marcas que han confiado en nuestra agencia"
+      }
     },
     "contact": {
       "type": "menta-contact",
-      "settings": {}
-    },
-    "footer": {
-      "type": "menta-footer",
-      "settings": {}
-    },
-    "whatsapp": {
-      "type": "menta-whatsapp",
       "settings": {
-        "phone_number": "56912345678"
+        "title": "Trabajemos en tu marca.",
+        "email": "contacto@mentadesign.cl"
       }
     }
   },
   "order": [
-    "navigation",
     "hero",
     "pricing",
     "services",
@@ -179,8 +189,6 @@
     "team",
     "founder",
     "clients",
-    "contact",
-    "footer",
-    "whatsapp"
+    "contact"
   ]
 }

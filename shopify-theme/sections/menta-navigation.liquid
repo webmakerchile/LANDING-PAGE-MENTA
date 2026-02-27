@@ -1,8 +1,8 @@
 <header class="menta-header">
   <div class="menta-topbar">
     <p class="menta-topbar__text">
-      BUSCAMOS MARCAS DISPUESTAS
-      <span class="menta-topbar__badge">A EXPLOTAR SU POTENCIAL</span>
+      {{ section.settings.banner_text }}
+      <span class="menta-topbar__badge">{{ section.settings.banner_badge }}</span>
     </p>
   </div>
 
@@ -13,16 +13,26 @@
     </div>
 
     <ul class="menta-nav__menu">
-      {% for block in section.blocks %}
-        <li class="menta-nav__item{% if block.settings.highlight %} menta-nav__item--highlight{% endif %}" onclick="mentaScrollTo('{{ block.settings.anchor }}')">
-          {{ block.settings.label }}
-        </li>
-      {% endfor %}
+      {% if section.settings.nav_1_label != blank %}
+        <li class="menta-nav__item" onclick="mentaScrollTo('{{ section.settings.nav_1_anchor }}')">{{ section.settings.nav_1_label }}</li>
+      {% endif %}
+      {% if section.settings.nav_2_label != blank %}
+        <li class="menta-nav__item" onclick="mentaScrollTo('{{ section.settings.nav_2_anchor }}')">{{ section.settings.nav_2_label }}</li>
+      {% endif %}
+      {% if section.settings.nav_3_label != blank %}
+        <li class="menta-nav__item" onclick="mentaScrollTo('{{ section.settings.nav_3_anchor }}')">{{ section.settings.nav_3_label }}</li>
+      {% endif %}
+      {% if section.settings.nav_4_label != blank %}
+        <li class="menta-nav__item" onclick="mentaScrollTo('{{ section.settings.nav_4_anchor }}')">{{ section.settings.nav_4_label }}</li>
+      {% endif %}
+      {% if section.settings.nav_5_label != blank %}
+        <li class="menta-nav__item menta-nav__item--highlight" onclick="mentaScrollTo('{{ section.settings.nav_5_anchor }}')">{{ section.settings.nav_5_label }}</li>
+      {% endif %}
     </ul>
 
     <div class="menta-nav__actions">
-      {% if settings.social_instagram != blank %}
-        <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener noreferrer" class="menta-nav__social" aria-label="Instagram">
+      {% if section.settings.instagram_url != blank %}
+        <a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener noreferrer" class="menta-nav__social" aria-label="Instagram">
           {% render 'icon-instagram' %}
         </a>
       {% endif %}
@@ -36,11 +46,21 @@
 
   <div class="menta-nav__mobile" id="mobile-menu">
     <ul class="menta-nav__mobile-list">
-      {% for block in section.blocks %}
-        <li class="menta-nav__mobile-item" onclick="mentaScrollTo('{{ block.settings.anchor }}'); toggleMobileMenu();">
-          {{ block.settings.label }}
-        </li>
-      {% endfor %}
+      {% if section.settings.nav_1_label != blank %}
+        <li class="menta-nav__mobile-item" onclick="mentaScrollTo('{{ section.settings.nav_1_anchor }}'); toggleMobileMenu();">{{ section.settings.nav_1_label }}</li>
+      {% endif %}
+      {% if section.settings.nav_2_label != blank %}
+        <li class="menta-nav__mobile-item" onclick="mentaScrollTo('{{ section.settings.nav_2_anchor }}'); toggleMobileMenu();">{{ section.settings.nav_2_label }}</li>
+      {% endif %}
+      {% if section.settings.nav_3_label != blank %}
+        <li class="menta-nav__mobile-item" onclick="mentaScrollTo('{{ section.settings.nav_3_anchor }}'); toggleMobileMenu();">{{ section.settings.nav_3_label }}</li>
+      {% endif %}
+      {% if section.settings.nav_4_label != blank %}
+        <li class="menta-nav__mobile-item" onclick="mentaScrollTo('{{ section.settings.nav_4_anchor }}'); toggleMobileMenu();">{{ section.settings.nav_4_label }}</li>
+      {% endif %}
+      {% if section.settings.nav_5_label != blank %}
+        <li class="menta-nav__mobile-item" onclick="mentaScrollTo('{{ section.settings.nav_5_anchor }}'); toggleMobileMenu();">{{ section.settings.nav_5_label }}</li>
+      {% endif %}
     </ul>
   </div>
 </header>
@@ -60,44 +80,103 @@
       "id": "slogan",
       "label": "Slogan",
       "default": "Pensamos distinto, creamos mejor."
-    }
-  ],
-  "blocks": [
+    },
     {
-      "type": "nav_item",
-      "name": "Enlace de navegación",
-      "settings": [
-        {
-          "type": "text",
-          "id": "label",
-          "label": "Texto",
-          "default": "HOME"
-        },
-        {
-          "type": "text",
-          "id": "anchor",
-          "label": "Ancla (ej: #home)",
-          "default": "#home"
-        },
-        {
-          "type": "checkbox",
-          "id": "highlight",
-          "label": "Destacar este enlace",
-          "default": false
-        }
-      ]
-    }
-  ],
-  "presets": [
+      "type": "text",
+      "id": "banner_text",
+      "label": "Texto del banner superior",
+      "default": "BUSCAMOS MARCAS DISPUESTAS"
+    },
     {
-      "name": "Navegación Menta",
-      "blocks": [
-        { "type": "nav_item", "settings": { "label": "HOME", "anchor": "#home" } },
-        { "type": "nav_item", "settings": { "label": "PLANES", "anchor": "#planes" } },
-        { "type": "nav_item", "settings": { "label": "SERVICIOS", "anchor": "#servicios" } },
-        { "type": "nav_item", "settings": { "label": "NOSOTROS", "anchor": "#nosotros" } },
-        { "type": "nav_item", "settings": { "label": "TRABAJEMOS JUNTOS", "anchor": "#contacto", "highlight": true } }
-      ]
+      "type": "text",
+      "id": "banner_badge",
+      "label": "Texto del badge del banner",
+      "default": "A EXPLOTAR SU POTENCIAL"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "URL de Instagram"
+    },
+    {
+      "type": "header",
+      "content": "Enlace 1"
+    },
+    {
+      "type": "text",
+      "id": "nav_1_label",
+      "label": "Texto",
+      "default": "HOME"
+    },
+    {
+      "type": "text",
+      "id": "nav_1_anchor",
+      "label": "Ancla",
+      "default": "#home"
+    },
+    {
+      "type": "header",
+      "content": "Enlace 2"
+    },
+    {
+      "type": "text",
+      "id": "nav_2_label",
+      "label": "Texto",
+      "default": "PLANES"
+    },
+    {
+      "type": "text",
+      "id": "nav_2_anchor",
+      "label": "Ancla",
+      "default": "#planes"
+    },
+    {
+      "type": "header",
+      "content": "Enlace 3"
+    },
+    {
+      "type": "text",
+      "id": "nav_3_label",
+      "label": "Texto",
+      "default": "SERVICIOS"
+    },
+    {
+      "type": "text",
+      "id": "nav_3_anchor",
+      "label": "Ancla",
+      "default": "#servicios"
+    },
+    {
+      "type": "header",
+      "content": "Enlace 4"
+    },
+    {
+      "type": "text",
+      "id": "nav_4_label",
+      "label": "Texto",
+      "default": "NOSOTROS"
+    },
+    {
+      "type": "text",
+      "id": "nav_4_anchor",
+      "label": "Ancla",
+      "default": "#nosotros"
+    },
+    {
+      "type": "header",
+      "content": "Enlace 5"
+    },
+    {
+      "type": "text",
+      "id": "nav_5_label",
+      "label": "Texto",
+      "default": "TRABAJEMOS JUNTOS"
+    },
+    {
+      "type": "text",
+      "id": "nav_5_anchor",
+      "label": "Ancla",
+      "default": "#contacto"
     }
   ]
 }
