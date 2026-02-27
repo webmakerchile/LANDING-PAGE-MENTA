@@ -1,0 +1,79 @@
+<section id="nosotros" class="menta-agency">
+  <div class="menta-agency__bg-blob"></div>
+
+  <div class="menta-agency__container">
+    <div class="menta-agency__grid">
+
+      <div class="menta-agency__text">
+        <h2 class="menta-agency__title">{{ section.settings.title }}</h2>
+        <div class="menta-agency__paragraphs">
+          {% if section.settings.paragraph_1 != blank %}
+            <p>{{ section.settings.paragraph_1 }}</p>
+          {% endif %}
+          {% if section.settings.paragraph_2 != blank %}
+            <p>{{ section.settings.paragraph_2 }}</p>
+          {% endif %}
+          {% if section.settings.paragraph_3 != blank %}
+            <p>{{ section.settings.paragraph_3 }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="menta-agency__image">
+        {% if section.settings.image != blank %}
+          <img
+            src="{{ section.settings.image | image_url: width: 900 }}"
+            alt="{{ section.settings.title }}"
+            class="menta-agency__img"
+            loading="lazy"
+          >
+        {% else %}
+          <img src="{{ 'agency-statue.webp' | asset_url }}" alt="Estrategia y Diseño Menta" class="menta-agency__img" loading="lazy">
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Descripción de Agencia",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "¿Qué es una agencia de diseño y marketing digital?"
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph_1",
+      "label": "Párrafo 1",
+      "default": "Una agencia de diseño y marketing digital es una empresa especializada que crea y ejecuta estrategias online para potenciar la presencia de otras marcas en internet."
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph_2",
+      "label": "Párrafo 2",
+      "default": "Combina creatividad visual (diseño de marca, web) con tácticas de mercado (SEO, redes sociales, publicidad pagada, email marketing) para aumentar visibilidad, atraer clientes y generar ventas, todo medido en tiempo real para optimizar resultados."
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph_3",
+      "label": "Párrafo 3",
+      "default": "Una parte fundamental de su labor es el análisis de resultados y la optimización de estrategias, utilizando métricas para medir el impacto de cada acción y ajustar las tácticas según los objetivos de cada negocio."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagen lateral"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Descripción Agencia Menta"
+    }
+  ]
+}
+{% endschema %}

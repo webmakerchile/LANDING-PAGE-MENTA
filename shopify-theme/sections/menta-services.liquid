@@ -1,0 +1,99 @@
+<section id="servicios" class="menta-services">
+  <div class="menta-services__grid">
+
+    {% for block in section.blocks %}
+      <div
+        class="menta-services__card{% if block.settings.span_two %} menta-services__card--wide{% endif %}"
+        style="background-color: {{ block.settings.color }};"
+        onclick="openServiceModal('{{ block.id }}')"
+        {{ block.shopify_attributes }}
+      >
+        <h3 class="menta-services__card-title">{{ block.settings.title }}</h3>
+        <p class="menta-services__card-question">{{ block.settings.question }}</p>
+        <div class="menta-services__card-plus">
+          {% render 'icon-plus' %}
+        </div>
+      </div>
+
+      <div class="menta-modal" id="modal-{{ block.id }}" style="display:none;">
+        <div class="menta-modal__backdrop" onclick="closeServiceModal('{{ block.id }}')"></div>
+        <div class="menta-modal__content">
+          <button class="menta-modal__close" onclick="closeServiceModal('{{ block.id }}')" aria-label="Cerrar">
+            {% render 'icon-x' %}
+          </button>
+
+          {% if block.settings.modal_image != blank %}
+            <div class="menta-modal__image">
+              <img
+                src="{{ block.settings.modal_image | image_url: width: 600 }}"
+                alt="{{ block.settings.title }}"
+                loading="lazy"
+              >
+            </div>
+          {% endif %}
+
+          <h3 class="menta-modal__title" style="color: {{ block.settings.color }};">
+            {{ block.settings.title }}
+          </h3>
+          <p class="menta-modal__description">{{ block.settings.description }}</p>
+        </div>
+      </div>
+    {% endfor %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Servicios",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Servicio",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título del servicio",
+          "default": "SERVICIO"
+        },
+        {
+          "type": "textarea",
+          "id": "question",
+          "label": "Pregunta de la tarjeta",
+          "default": "¿Quieres mejorar tu marca?"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Descripción del modal",
+          "default": "Descripción completa del servicio..."
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Color de fondo",
+          "default": "#B5C7D3"
+        },
+        {
+          "type": "image_picker",
+          "id": "modal_image",
+          "label": "Imagen del modal"
+        },
+        {
+          "type": "checkbox",
+          "id": "span_two",
+          "label": "Ocupar doble ancho",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Servicios Menta"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,78 @@
+<section class="menta-founder">
+  <div class="menta-founder__container">
+    <div class="menta-founder__grid">
+
+      <div class="menta-founder__image-col">
+        <div class="menta-founder__flower-decor">
+          <svg viewBox="0 0 100 100" class="menta-founder__flower-svg">
+            <path d="M50 0 C60 20 80 20 100 50 C80 80 60 80 50 100 C40 80 20 80 0 50 C20 20 40 20 50 0 Z" />
+          </svg>
+        </div>
+
+        {% if section.settings.image != blank %}
+          <img
+            src="{{ section.settings.image | image_url: width: 800 }}"
+            alt="{{ section.settings.name }}"
+            class="menta-founder__photo"
+            loading="lazy"
+          >
+        {% else %}
+          <img src="{{ 'fundadora.webp' | asset_url }}" alt="Isidora Fundadora" class="menta-founder__photo" loading="lazy">
+        {% endif %}
+      </div>
+
+      <div class="menta-founder__text-col">
+        <h3 class="menta-founder__subtitle">{{ section.settings.subtitle }}</h3>
+        <h2 class="menta-founder__name">{{ section.settings.name }}</h2>
+
+        <div class="menta-founder__bio">
+          <p><strong class="menta-founder__brand">MENTA estudio</strong> {{ section.settings.bio_paragraph_1 }}</p>
+          <p>{{ section.settings.bio_paragraph_2 }}</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fundadora",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Foto de la fundadora"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "Sobre la fundadora"
+    },
+    {
+      "type": "text",
+      "id": "name",
+      "label": "Nombre",
+      "default": "Isidora"
+    },
+    {
+      "type": "textarea",
+      "id": "bio_paragraph_1",
+      "label": "Biografía párrafo 1",
+      "default": "ha demostrado ser líder en marketing digital con una sólida experiencia en la transformación de ideas en experiencias digitales excepcionales."
+    },
+    {
+      "type": "textarea",
+      "id": "bio_paragraph_2",
+      "label": "Biografía párrafo 2",
+      "default": "Somos socio estratégico comprometido con el crecimiento de las empresas, aportando pasión, creatividad y experiencia para lograr un éxito sostenible en el dinámico entorno digital."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fundadora Menta"
+    }
+  ]
+}
+{% endschema %}

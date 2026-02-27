@@ -1,0 +1,109 @@
+<section id="home" class="menta-hero">
+  <div class="menta-hero__container">
+    <div class="menta-hero__grid">
+
+      <div class="menta-hero__image">
+        {% if section.settings.hero_image != blank %}
+          <img
+            src="{{ section.settings.hero_image | image_url: width: 1100 }}"
+            alt="{{ section.settings.hero_image.alt | default: 'Menta Agencia Creativa' }}"
+            class="menta-hero__img"
+            loading="eager"
+          >
+        {% else %}
+          <img src="{{ 'hero.webp' | asset_url }}" alt="Menta Agencia Creativa" class="menta-hero__img" loading="eager">
+        {% endif %}
+      </div>
+
+      <div class="menta-hero__text">
+        <h2 class="menta-hero__title">{{ section.settings.headline }}</h2>
+        <div class="menta-hero__description">
+          <p><strong class="menta-hero__brand">MENTA estudio</strong> {{ section.settings.paragraph_1 }}</p>
+          <p>{{ section.settings.paragraph_2 }}</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="menta-hero__cta-wrap">
+      <a href="{{ section.settings.cta_link }}" class="menta-hero__cta">
+        {% render 'icon-message-circle' %}
+        {{ section.settings.cta_text }}
+      </a>
+    </div>
+  </div>
+
+  <div class="menta-hero__banner">
+    <h3 class="menta-hero__banner-title">{{ section.settings.banner_title }}</h3>
+    <div class="menta-hero__banner-text">
+      <p>{{ section.settings.banner_paragraph_1 }}</p>
+      <p>{{ section.settings.banner_paragraph_2 }}</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Principal",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Imagen Hero"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Título Principal",
+      "default": "Menta Agencia, un grupo de apasionados por refrescar marcas!"
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph_1",
+      "label": "Párrafo 1",
+      "default": "ha demostrado ser líder en marketing digital con una sólida experiencia en la transformación de ideas en experiencias digitales excepcionales."
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph_2",
+      "label": "Párrafo 2",
+      "default": "Somos socio estratégico comprometido con el crecimiento de las empresas, aportando pasión, creatividad y experiencia para lograr un éxito sostenible en el dinámico entorno digital."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Texto del botón CTA",
+      "default": "Empecemos a escribir tu historia de éxito"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Enlace del botón CTA",
+      "default": "#contacto"
+    },
+    {
+      "type": "text",
+      "id": "banner_title",
+      "label": "Título de la franja verde",
+      "default": "Sabemos que buscas una agencia digital que vea tu publicidad"
+    },
+    {
+      "type": "textarea",
+      "id": "banner_paragraph_1",
+      "label": "Franja verde - Párrafo 1",
+      "default": "Nos especializamos en marketing digital y publicidad creativa, por ello te ayudaremos a desarrollar estrategias innovadoras que capten la atención de tu audiencia."
+    },
+    {
+      "type": "textarea",
+      "id": "banner_paragraph_2",
+      "label": "Franja verde - Párrafo 2",
+      "default": "Contáctanos para llevar tu marca al siguiente nivel con soluciones de marketing efectivas y creativas, que puedas medir con resultados tangibles."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Menta"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,186 @@
+{
+  "sections": {
+    "navigation": {
+      "type": "menta-navigation",
+      "settings": {}
+    },
+    "hero": {
+      "type": "menta-hero",
+      "settings": {}
+    },
+    "pricing": {
+      "type": "menta-pricing",
+      "settings": {},
+      "blocks": {
+        "plan-1": {
+          "type": "plan",
+          "settings": {
+            "title": "Plan inicial",
+            "title_color": "#9CBFA7",
+            "features": "8 PUBLICACIONES MENSUALES CON SUBIDA DE HISTORIAS\nGESTIÓN DE COMUNIDAD\nPLANIFICACIÓN DE ESTRATEGIA Y CONTENIDO (CLIENTE ENVÍA MATERIAL AUDIOVISUAL)"
+          }
+        },
+        "plan-2": {
+          "type": "plan",
+          "settings": {
+            "title": "Plan intermedio",
+            "title_color": "#AABFD6",
+            "features": "12 PUBLICACIONES MENSUALES CON SUBIDA DE HISTORIAS\n4 PUBLICIDADES\nGESTIÓN DE COMUNIDAD\nPLANIFICACIÓN DE ESTRATEGIA Y CONTENIDO\nCREACIÓN DE CONTENIDO AUDIOVISUAL CON CELULAR."
+          }
+        },
+        "plan-3": {
+          "type": "plan",
+          "settings": {
+            "title": "Plan profesional",
+            "title_color": "#E6A4B4",
+            "features": "12 PUBLICACIONES MENSUALES (6 REELS + 6 CARRUSELES) CON SUBIDA DE HISTORIAS\nGESTIÓN DE COMUNIDAD\nPLANIFICACIÓN DE ESTRATEGIA Y CONTENIDO\nSERVICIO COMPLETO DE AUDIOVISUAL PROFESIONAL\nCREACIÓN DE CONTENIDO Y EDICIÓN."
+          }
+        }
+      },
+      "block_order": ["plan-1", "plan-2", "plan-3"]
+    },
+    "services": {
+      "type": "menta-services",
+      "settings": {},
+      "blocks": {
+        "branding": {
+          "type": "service",
+          "settings": {
+            "title": "BRANDING",
+            "question": "¿Quieres alcanzar una identidad de marca fuerte y reconocida?",
+            "description": "Proceso estratégico de construir, gestionar y desarrollar una marca...",
+            "color": "#B5C7D3",
+            "span_two": false
+          }
+        },
+        "web": {
+          "type": "service",
+          "settings": {
+            "title": "DISEÑO WEB",
+            "question": "¿Te imaginas una página web que materialice tu visión?",
+            "description": "Creamos experiencias digitales excepcionales...",
+            "color": "#B2C9AD",
+            "span_two": false
+          }
+        },
+        "redes": {
+          "type": "service",
+          "settings": {
+            "title": "GESTIÓN DE REDES",
+            "question": "¿Quieres que tu marca brille en redes sociales?",
+            "description": "Gestionamos tus redes sociales de manera integral...",
+            "color": "#A34343",
+            "span_two": false
+          }
+        },
+        "estrategia": {
+          "type": "service",
+          "settings": {
+            "title": "ESTRATEGIA",
+            "question": "¿Quieres alcanzar tus objetivos de marca?",
+            "description": "Diseñamos estrategias digitales completas...",
+            "color": "#A34343",
+            "span_two": false
+          }
+        },
+        "leads": {
+          "type": "service",
+          "settings": {
+            "title": "GENERACIÓN DE LEADS",
+            "question": "¿Te imaginas una página web que materialice tu visión?",
+            "description": "Implementamos campañas de generación de leads...",
+            "color": "#B5C7D3",
+            "span_two": true
+          }
+        }
+      },
+      "block_order": ["branding", "web", "redes", "estrategia", "leads"]
+    },
+    "agency": {
+      "type": "menta-agency-description",
+      "settings": {}
+    },
+    "team": {
+      "type": "menta-team",
+      "settings": {},
+      "blocks": {
+        "member-1": {
+          "type": "member",
+          "settings": {
+            "name": "Isidora Sánchez",
+            "role": "DISEÑO INTEGRAL",
+            "subrole": "Creatividad estratégica",
+            "details": "EXPERTA EN MARKETING GROWTH\nColaboración efectiva\nAnálisis de marca",
+            "alignment": "right"
+          }
+        },
+        "member-2": {
+          "type": "member",
+          "settings": {
+            "name": "Javiera Stitic",
+            "role": "DISEÑADORA GRÁFICA PROFESIONAL",
+            "subrole": "",
+            "details": "Especialidad en área creativa\nAnálisis de marca & creación de contenido",
+            "alignment": "left"
+          }
+        },
+        "member-3": {
+          "type": "member",
+          "settings": {
+            "name": "Victor Sánchez",
+            "role": "ÁREA AUDIOVISUAL",
+            "subrole": "",
+            "details": "Creación & edición de material audiovisual",
+            "alignment": "right"
+          }
+        },
+        "member-4": {
+          "type": "member",
+          "settings": {
+            "name": "Lukas Cruzat",
+            "role": "COMUNICADOR AUDIOVISUAL & FOTÓGRAFO",
+            "subrole": "",
+            "details": "Especialidad en publicidad, grabación y edición de vídeo, animación 2D",
+            "alignment": "left"
+          }
+        }
+      },
+      "block_order": ["member-1", "member-2", "member-3", "member-4"]
+    },
+    "founder": {
+      "type": "menta-founder",
+      "settings": {}
+    },
+    "clients": {
+      "type": "menta-client-logos",
+      "settings": {}
+    },
+    "contact": {
+      "type": "menta-contact",
+      "settings": {}
+    },
+    "footer": {
+      "type": "menta-footer",
+      "settings": {}
+    },
+    "whatsapp": {
+      "type": "menta-whatsapp",
+      "settings": {
+        "phone_number": "56912345678"
+      }
+    }
+  },
+  "order": [
+    "navigation",
+    "hero",
+    "pricing",
+    "services",
+    "agency",
+    "team",
+    "founder",
+    "clients",
+    "contact",
+    "footer",
+    "whatsapp"
+  ]
+}

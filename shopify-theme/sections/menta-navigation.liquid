@@ -1,0 +1,104 @@
+<header class="menta-header">
+  <div class="menta-topbar">
+    <p class="menta-topbar__text">
+      BUSCAMOS MARCAS DISPUESTAS
+      <span class="menta-topbar__badge">A EXPLOTAR SU POTENCIAL</span>
+    </p>
+  </div>
+
+  <nav class="menta-nav">
+    <div class="menta-nav__logo" onclick="mentaScrollTo('#home')">
+      <h1 class="menta-nav__logo-text">{{ section.settings.logo_text }}</h1>
+      <span class="menta-nav__logo-slogan">{{ section.settings.slogan }}</span>
+    </div>
+
+    <ul class="menta-nav__menu">
+      {% for block in section.blocks %}
+        <li class="menta-nav__item{% if block.settings.highlight %} menta-nav__item--highlight{% endif %}" onclick="mentaScrollTo('{{ block.settings.anchor }}')">
+          {{ block.settings.label }}
+        </li>
+      {% endfor %}
+    </ul>
+
+    <div class="menta-nav__actions">
+      {% if settings.social_instagram != blank %}
+        <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener noreferrer" class="menta-nav__social" aria-label="Instagram">
+          {% render 'icon-instagram' %}
+        </a>
+      {% endif %}
+      <button class="menta-nav__hamburger" onclick="toggleMobileMenu()" aria-label="Menú">
+        <span class="menta-nav__hamburger-line"></span>
+        <span class="menta-nav__hamburger-line"></span>
+        <span class="menta-nav__hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="menta-nav__mobile" id="mobile-menu">
+    <ul class="menta-nav__mobile-list">
+      {% for block in section.blocks %}
+        <li class="menta-nav__mobile-item" onclick="mentaScrollTo('{{ block.settings.anchor }}'); toggleMobileMenu();">
+          {{ block.settings.label }}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Navegación",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Texto del Logo",
+      "default": "Menta."
+    },
+    {
+      "type": "text",
+      "id": "slogan",
+      "label": "Slogan",
+      "default": "Pensamos distinto, creamos mejor."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nav_item",
+      "name": "Enlace de navegación",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Texto",
+          "default": "HOME"
+        },
+        {
+          "type": "text",
+          "id": "anchor",
+          "label": "Ancla (ej: #home)",
+          "default": "#home"
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Destacar este enlace",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Navegación Menta",
+      "blocks": [
+        { "type": "nav_item", "settings": { "label": "HOME", "anchor": "#home" } },
+        { "type": "nav_item", "settings": { "label": "PLANES", "anchor": "#planes" } },
+        { "type": "nav_item", "settings": { "label": "SERVICIOS", "anchor": "#servicios" } },
+        { "type": "nav_item", "settings": { "label": "NOSOTROS", "anchor": "#nosotros" } },
+        { "type": "nav_item", "settings": { "label": "TRABAJEMOS JUNTOS", "anchor": "#contacto", "highlight": true } }
+      ]
+    }
+  ]
+}
+{% endschema %}

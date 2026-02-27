@@ -1,0 +1,138 @@
+<footer class="menta-footer">
+  <div class="menta-footer__container">
+    <div class="menta-footer__grid">
+
+      <div class="menta-footer__brand">
+        <h3 class="menta-footer__logo">MENTA</h3>
+        <p class="menta-footer__description">{{ section.settings.description }}</p>
+      </div>
+
+      <div class="menta-footer__links">
+        <h4 class="menta-footer__col-title">Enlaces</h4>
+        <ul class="menta-footer__list">
+          {% for block in section.blocks %}
+            {% if block.type == 'nav_link' %}
+              <li>
+                <a href="{{ block.settings.url }}" class="menta-footer__link">{{ block.settings.label }}</a>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="menta-footer__services">
+        <h4 class="menta-footer__col-title">Servicios</h4>
+        <ul class="menta-footer__list">
+          {% for block in section.blocks %}
+            {% if block.type == 'service_link' %}
+              <li>
+                <a href="#servicios" class="menta-footer__link">{{ block.settings.label }}</a>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="menta-footer__contact-col">
+        <h4 class="menta-footer__col-title">Contacto</h4>
+        <ul class="menta-footer__list">
+          <li class="menta-footer__contact-item">
+            {% render 'icon-mail' %}
+            <a href="mailto:{{ section.settings.email }}" class="menta-footer__link">{{ section.settings.email }}</a>
+          </li>
+          <li class="menta-footer__contact-item">
+            {% render 'icon-map-pin' %}
+            <span class="menta-footer__link">{{ section.settings.location }}</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="menta-footer__bottom">
+      <p class="menta-footer__copyright">{{ 'now' | date: '%Y' }} Menta Agencia. Todos los derechos reservados.</p>
+      <p class="menta-footer__credits">{{ section.settings.credits }}</p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Descripción",
+      "default": "Agencia de marketing digital especializada en transformar ideas en experiencias digitales excepcionales."
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email",
+      "default": "contacto@mentadesign.cl"
+    },
+    {
+      "type": "text",
+      "id": "location",
+      "label": "Ubicación",
+      "default": "Santiago, Chile"
+    },
+    {
+      "type": "text",
+      "id": "credits",
+      "label": "Créditos",
+      "default": "Desarrollado por webmakerchile.com"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nav_link",
+      "name": "Enlace de navegación",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Texto",
+          "default": "HOME"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL",
+          "default": "#home"
+        }
+      ]
+    },
+    {
+      "type": "service_link",
+      "name": "Enlace de servicio",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Texto",
+          "default": "Servicio"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer Menta",
+      "blocks": [
+        { "type": "nav_link", "settings": { "label": "HOME", "url": "#home" } },
+        { "type": "nav_link", "settings": { "label": "PLANES", "url": "#planes" } },
+        { "type": "nav_link", "settings": { "label": "SERVICIOS", "url": "#servicios" } },
+        { "type": "nav_link", "settings": { "label": "NOSOTROS", "url": "#nosotros" } },
+        { "type": "nav_link", "settings": { "label": "CONTACTO", "url": "#contacto" } },
+        { "type": "service_link", "settings": { "label": "BRANDING" } },
+        { "type": "service_link", "settings": { "label": "DISEÑO WEB" } },
+        { "type": "service_link", "settings": { "label": "GESTIÓN DE REDES" } },
+        { "type": "service_link", "settings": { "label": "ESTRATEGIA" } },
+        { "type": "service_link", "settings": { "label": "GENERACIÓN DE LEADS" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

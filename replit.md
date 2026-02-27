@@ -68,3 +68,35 @@ A centralized `siteConfig.ts` file manages all content strings, making future CM
 - Tailwind CSS with PostCSS
 - Vite with React plugin
 - Replit-specific plugins for development banner and cartographer
+
+## Shopify Theme (shopify-theme/)
+
+A complete Shopify-compatible version of the landing page lives in `shopify-theme/`. It mirrors all React components as Liquid sections with editable schemas for the Shopify admin.
+
+### Structure
+- `layout/theme.liquid` - Main HTML wrapper (loads fonts, CSS, JS)
+- `templates/index.json` - Homepage template referencing all sections with default content
+- `sections/` - 11 Liquid sections, each with `{% schema %}` for Shopify admin editing:
+  - `menta-navigation.liquid` - Fixed header with top banner, logo, nav menu, mobile hamburger
+  - `menta-hero.liquid` - Hero with image, text, CTA button, green banner
+  - `menta-pricing.liquid` - Three pricing plan cards (block-based)
+  - `menta-services.liquid` - Service grid cards with modal popups (block-based)
+  - `menta-agency-description.liquid` - Agency description with image
+  - `menta-team.liquid` - Team members grid (block-based)
+  - `menta-founder.liquid` - Founder section with decorative elements
+  - `menta-client-logos.liquid` - Client logos grid (block-based)
+  - `menta-contact.liquid` - Contact form using Shopify's built-in `{% form 'contact' %}`
+  - `menta-footer.liquid` - Footer with links, services, contact info, credits
+  - `menta-whatsapp.liquid` - Floating WhatsApp button
+- `snippets/` - SVG icon snippets (instagram, plus, x, message-circle, mail, map-pin)
+- `assets/menta-theme.css` - All styles (no Tailwind dependency, pure CSS)
+- `assets/menta-theme.js` - Scroll, mobile menu, and modal interactivity
+- `config/settings_schema.json` - Theme-level settings (brand colors, social links)
+- `config/settings_data.json` - Default settings values
+- `locales/es.default.json` - Spanish locale
+
+### How to Use
+1. Zip the `shopify-theme` folder contents
+2. Upload to Shopify Admin > Online Store > Themes > Add theme > Upload zip
+3. Customize sections from the Shopify theme editor
+4. Upload images (hero, team photos, plan illustrations) via Shopify's asset manager

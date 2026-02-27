@@ -1,0 +1,92 @@
+<section id="contacto" class="menta-contact">
+  {% if section.settings.bg_image != blank %}
+    <div class="menta-contact__bg" style="background-image: url('{{ section.settings.bg_image | image_url: width: 1920 }}');"></div>
+  {% endif %}
+
+  <div class="menta-contact__container">
+
+    <h2 class="menta-contact__title">{{ section.settings.title }}</h2>
+
+    {% form 'contact' %}
+      {% if form.posted_successfully? %}
+        <div class="menta-contact__success">
+          <p>¡Mensaje enviado exitosamente! Nos pondremos en contacto contigo pronto.</p>
+        </div>
+      {% endif %}
+
+      {% if form.errors %}
+        <div class="menta-contact__errors">
+          {{ form.errors | default_errors }}
+        </div>
+      {% endif %}
+
+      <div class="menta-contact__form">
+        <div class="menta-contact__row">
+          <div class="menta-contact__field">
+            <label for="contact-name" class="menta-contact__label">NOMBRE</label>
+            <input type="text" id="contact-name" name="contact[nombre]" class="menta-contact__input" autocomplete="name">
+          </div>
+          <div class="menta-contact__field">
+            <label for="contact-email" class="menta-contact__label">*CORREO</label>
+            <input type="email" id="contact-email" name="contact[email]" required class="menta-contact__input" autocomplete="email">
+          </div>
+        </div>
+
+        <div class="menta-contact__row">
+          <div class="menta-contact__field">
+            <label for="contact-phone" class="menta-contact__label">TELÉFONO</label>
+            <input type="tel" id="contact-phone" name="contact[telefono]" class="menta-contact__input" autocomplete="tel">
+          </div>
+          <div class="menta-contact__field">
+            <label for="contact-budget" class="menta-contact__label">PRESUPUESTO (OPCIONAL)</label>
+            <input type="text" id="contact-budget" name="contact[presupuesto]" class="menta-contact__input">
+          </div>
+        </div>
+
+        <div class="menta-contact__field menta-contact__field--full">
+          <label for="contact-message" class="menta-contact__label">MENSAJE</label>
+          <textarea id="contact-message" name="contact[body]" rows="5" class="menta-contact__textarea"></textarea>
+        </div>
+
+        <div class="menta-contact__submit-wrap">
+          <button type="submit" class="menta-contact__submit">ENVIAR</button>
+        </div>
+      </div>
+    {% endform %}
+
+  </div>
+
+  <div class="menta-contact__email-bar">
+    <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Formulario de Contacto",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Trabajemos en tu marca."
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email de contacto",
+      "default": "contacto@mentadesign.cl"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Imagen de fondo (nubes)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contacto Menta"
+    }
+  ]
+}
+{% endschema %}

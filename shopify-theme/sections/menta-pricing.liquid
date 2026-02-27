@@ -1,0 +1,109 @@
+<section id="planes" class="menta-pricing">
+  <div class="menta-pricing__container">
+    <div class="menta-pricing__grid">
+
+      {% for block in section.blocks %}
+        <div class="menta-pricing__card" {{ block.shopify_attributes }}>
+          <div class="menta-pricing__card-image">
+            {% if block.settings.image != blank %}
+              <img
+                src="{{ block.settings.image | image_url: width: 400 }}"
+                alt="{{ block.settings.title }}"
+                class="menta-pricing__card-img"
+                loading="lazy"
+              >
+            {% else %}
+              <div class="menta-pricing__card-placeholder">
+                Ilustración {{ block.settings.title }}
+              </div>
+            {% endif %}
+          </div>
+
+          <h3 class="menta-pricing__card-title" style="color: {{ block.settings.title_color }};">
+            {{ block.settings.title }}
+          </h3>
+
+          <div class="menta-pricing__card-features">
+            {% assign features = block.settings.features | split: "
+" %}
+            {% for feature in features %}
+              {% if feature != blank %}
+                <p class="menta-pricing__feature">{{ feature }}</p>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Planes de Precios",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "plan",
+      "name": "Plan",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Nombre del plan",
+          "default": "Plan"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Color del título",
+          "default": "#9CBFA7"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Ilustración del plan"
+        },
+        {
+          "type": "textarea",
+          "id": "features",
+          "label": "Características (una por línea)",
+          "default": "Característica 1\nCaracterística 2\nCaracterística 3"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Planes Menta",
+      "blocks": [
+        {
+          "type": "plan",
+          "settings": {
+            "title": "Plan inicial",
+            "title_color": "#9CBFA7",
+            "features": "8 PUBLICACIONES MENSUALES CON SUBIDA DE HISTORIAS\nGESTIÓN DE COMUNIDAD\nPLANIFICACIÓN DE ESTRATEGIA Y CONTENIDO"
+          }
+        },
+        {
+          "type": "plan",
+          "settings": {
+            "title": "Plan intermedio",
+            "title_color": "#AABFD6",
+            "features": "12 PUBLICACIONES MENSUALES CON SUBIDA DE HISTORIAS\n4 PUBLICIDADES\nGESTIÓN DE COMUNIDAD\nPLANIFICACIÓN DE ESTRATEGIA Y CONTENIDO\nCREACIÓN DE CONTENIDO AUDIOVISUAL CON CELULAR."
+          }
+        },
+        {
+          "type": "plan",
+          "settings": {
+            "title": "Plan profesional",
+            "title_color": "#E6A4B4",
+            "features": "12 PUBLICACIONES MENSUALES (6 REELS + 6 CARRUSELES) CON SUBIDA DE HISTORIAS\nGESTIÓN DE COMUNIDAD\nPLANIFICACIÓN DE ESTRATEGIA Y CONTENIDO\nSERVICIO COMPLETO DE AUDIOVISUAL PROFESIONAL\nCREACIÓN DE CONTENIDO Y EDICIÓN."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

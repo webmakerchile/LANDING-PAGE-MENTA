@@ -1,0 +1,66 @@
+<section class="menta-clients">
+  <div class="menta-clients__container">
+
+    <div class="menta-clients__header">
+      <h2 class="menta-clients__title">{{ section.settings.title }}</h2>
+    </div>
+
+    <div class="menta-clients__grid">
+      {% for block in section.blocks %}
+        <div class="menta-clients__logo" {{ block.shopify_attributes }}>
+          {% if block.settings.logo != blank %}
+            <img
+              src="{{ block.settings.logo | image_url: width: 200 }}"
+              alt="{{ block.settings.alt_text | default: 'Cliente' }}"
+              class="menta-clients__logo-img"
+              loading="lazy"
+            >
+          {% else %}
+            <div class="menta-clients__logo-placeholder">
+              <span>LOGO</span>
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Logos de Clientes",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Marcas que han confiado en nuestra agencia"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo de cliente",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Texto alternativo",
+          "default": "Cliente"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Logos Clientes Menta"
+    }
+  ]
+}
+{% endschema %}

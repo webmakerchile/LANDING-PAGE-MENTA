@@ -1,0 +1,62 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Menta Agencia",
+    "theme_version": "1.0.0",
+    "theme_author": "webmakerchile.com",
+    "theme_documentation_url": "",
+    "theme_support_url": ""
+  },
+  {
+    "name": "Colores de Marca",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_menta_green",
+        "label": "Verde Menta",
+        "default": "#B2C9AD"
+      },
+      {
+        "type": "color",
+        "id": "color_menta_blue",
+        "label": "Azul Menta",
+        "default": "#B5C7D3"
+      },
+      {
+        "type": "color",
+        "id": "color_menta_terracotta",
+        "label": "Rojo Terracota",
+        "default": "#A34343"
+      },
+      {
+        "type": "color",
+        "id": "color_text_dark",
+        "label": "Texto Oscuro",
+        "default": "#1a1a1a"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Fondo Principal",
+        "default": "#ffffff"
+      }
+    ]
+  },
+  {
+    "name": "Redes Sociales",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram URL",
+        "default": "https://instagram.com"
+      },
+      {
+        "type": "text",
+        "id": "social_whatsapp",
+        "label": "Número WhatsApp (con código país)",
+        "default": "56912345678"
+      }
+    ]
+  }
+]

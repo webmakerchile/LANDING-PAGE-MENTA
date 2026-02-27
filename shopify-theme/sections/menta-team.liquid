@@ -1,0 +1,114 @@
+<section class="menta-team">
+  <div class="menta-team__container">
+
+    <div class="menta-team__header">
+      <h2 class="menta-team__title">{{ section.settings.title }}</h2>
+    </div>
+
+    <div class="menta-team__grid">
+      {% for block in section.blocks %}
+        <div class="menta-team__member menta-team__member--{{ block.settings.alignment }}" {{ block.shopify_attributes }}>
+
+          <div class="menta-team__member-info">
+            <h3 class="menta-team__member-role">{{ block.settings.role }}</h3>
+            {% if block.settings.subrole != blank %}
+              <p class="menta-team__member-subrole">{{ block.settings.subrole }}</p>
+            {% endif %}
+
+            <div class="menta-team__member-details">
+              {% assign details = block.settings.details | split: "
+" %}
+              {% for line in details %}
+                {% if line != blank %}
+                  <p{% if forloop.first and forloop.length > 1 %} class="menta-team__member-detail--highlight"{% endif %}>{{ line }}</p>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="menta-team__member-photo-wrap">
+            <div class="menta-team__member-photo">
+              {% if block.settings.image != blank %}
+                <img
+                  src="{{ block.settings.image | image_url: width: 300 }}"
+                  alt="{{ block.settings.name }}"
+                  loading="lazy"
+                >
+              {% else %}
+                <div class="menta-team__member-placeholder"></div>
+              {% endif %}
+            </div>
+            <div class="menta-team__member-name">{{ block.settings.name }}</div>
+          </div>
+
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Equipo",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "EQUIPO MENTA"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "member",
+      "name": "Miembro del equipo",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Nombre",
+          "default": "Nombre"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Rol",
+          "default": "ROL"
+        },
+        {
+          "type": "text",
+          "id": "subrole",
+          "label": "Sub-rol (opcional)"
+        },
+        {
+          "type": "textarea",
+          "id": "details",
+          "label": "Detalles (uno por línea)",
+          "default": "Detalle 1\nDetalle 2"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Foto"
+        },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alineación",
+          "options": [
+            { "value": "left", "label": "Foto izquierda" },
+            { "value": "right", "label": "Foto derecha" }
+          ],
+          "default": "right"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Equipo Menta"
+    }
+  ]
+}
+{% endschema %}
