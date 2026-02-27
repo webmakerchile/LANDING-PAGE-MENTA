@@ -87,7 +87,7 @@ export const siteConfig = {
       title: "META ADS",
       question: "¿Quieres maximizar el alcance de tu marca con publicidad efectiva?",
       description: "Gestionamos campañas publicitarias en Meta (Facebook e Instagram) para alcanzar a tu audiencia ideal con estrategias optimizadas que generan resultados medibles.",
-      color: "blue",
+      color: "dark",
       illustration: "/illustration-branding.png",
     },
   ],
@@ -131,7 +131,7 @@ export const siteConfig = {
   },
 };
 
-export type ServiceColor = "blue" | "green" | "terracotta";
+export type ServiceColor = "blue" | "green" | "terracotta" | "dark";
 
 export interface Service {
   id: string;

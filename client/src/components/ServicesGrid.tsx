@@ -8,6 +8,7 @@ const colorClasses = {
   blue: "bg-[#B5C7D3]",       // Azul Menta
   green: "bg-[#B2C9AD]",      // Verde Menta
   terracotta: "bg-[#A34343]", // Rojo Terracota
+  dark: "bg-[#4A6670]",       // Verde Azulado Oscuro
 };
 
 export function ServicesGrid() {
@@ -84,7 +85,8 @@ export function ServicesGrid() {
                 {/* Título en color del servicio */}
                 <h3 className={`text-[26px] font-bold mb-4 uppercase ${
                    selectedService.color === 'blue' ? 'text-[#B5C7D3]' : 
-                   selectedService.color === 'green' ? 'text-[#B2C9AD]' : 'text-[#A34343]'
+                   selectedService.color === 'green' ? 'text-[#B2C9AD]' : 
+                   selectedService.color === 'dark' ? 'text-[#4A6670]' : 'text-[#A34343]'
                 }`}>
                   {selectedService.title}
                 </h3>
