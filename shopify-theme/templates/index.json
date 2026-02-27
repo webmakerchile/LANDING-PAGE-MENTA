@@ -148,9 +148,31 @@
             "fallback_asset": "team-lukas.webp",
             "alignment": "left"
           }
+        },
+        "member-5": {
+          "type": "member",
+          "settings": {
+            "name": "Nuevo Miembro",
+            "role": "ROL DEL MIEMBRO",
+            "subrole": "",
+            "details": "Descripción del rol",
+            "fallback_asset": "",
+            "alignment": "right"
+          }
+        },
+        "member-6": {
+          "type": "member",
+          "settings": {
+            "name": "Nuevo Miembro",
+            "role": "ROL DEL MIEMBRO",
+            "subrole": "",
+            "details": "Descripción del rol",
+            "fallback_asset": "",
+            "alignment": "left"
+          }
         }
       },
-      "block_order": ["member-1", "member-2", "member-3", "member-4"]
+      "block_order": ["member-1", "member-2", "member-3", "member-4", "member-5", "member-6"]
     },
     "founder": {
       "type": "menta-founder",

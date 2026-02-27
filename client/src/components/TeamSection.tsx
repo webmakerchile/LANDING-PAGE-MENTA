@@ -37,6 +37,24 @@ const teamMembers = [
     details: ["Especialidad en publicidad, grabación y edición de vídeo, animación 2D"],
     alignment: "left",
     image: "/team-lukas.webp"
+  },
+  {
+    id: "miembro5",
+    name: "Nuevo Miembro",
+    role: "ROL DEL MIEMBRO",
+    subrole: "",
+    details: ["Descripción del rol"],
+    alignment: "right",
+    image: ""
+  },
+  {
+    id: "miembro6",
+    name: "Nuevo Miembro",
+    role: "ROL DEL MIEMBRO",
+    subrole: "",
+    details: ["Descripción del rol"],
+    alignment: "left",
+    image: ""
   }
 ];
 
@@ -102,12 +120,23 @@ export function TeamSection() {
                 {/* Foto con forma de flor (Clip-path simulado con border-radius complejo o imagen PNG) */}
                 <div className="w-32 h-32 md:w-36 md:h-36 relative mb-3">
                    {/* Sube las fotos recortadas con la forma de flor o usa este estilo para simularlo */}
-                   <img 
-                      src={member.image} 
-                      alt={member.name}
-                      className="w-full h-full object-cover rounded-[2rem] shadow-sm bg-white" 
-                      style={{ borderRadius: "30% 70% 70% 30% / 30% 30% 70% 70%" }} 
-                   />
+                   {member.image ? (
+                     <img 
+                        src={member.image} 
+                        alt={member.name}
+                        className="w-full h-full object-cover rounded-[2rem] shadow-sm bg-white" 
+                        style={{ borderRadius: "30% 70% 70% 30% / 30% 30% 70% 70%" }} 
+                     />
+                   ) : (
+                     <div 
+                        className="w-full h-full bg-gray-200 flex items-center justify-center text-gray-400 shadow-sm"
+                        style={{ borderRadius: "30% 70% 70% 30% / 30% 30% 70% 70%" }}
+                     >
+                       <svg xmlns="http://www.w3.org/2000/svg" className="w-12 h-12" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                         <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0" />
+                       </svg>
+                     </div>
+                   )}
                 </div>
 
                 {/* Cápsula de Nombre */}
