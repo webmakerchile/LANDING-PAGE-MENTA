@@ -8,7 +8,7 @@ export function PricingPlans() {
       // Color Verde exacto del texto en la imagen
       titleColor: "text-[#9CBFA7]", 
       // Sube esta imagen a tu carpeta public
-      image: "/plan-inicial.png", 
+      image: "/illustration-plan-inicial.png", 
       features: [
         "8 PUBLICACIONES MENSUALES CON SUBIDA DE HISTORIAS",
         "GESTIÓN DE COMUNIDAD",
@@ -19,7 +19,7 @@ export function PricingPlans() {
       title: "Plan intermedio",
       // Color Azul exacto del texto en la imagen
       titleColor: "text-[#AABFD6]", 
-      image: "/intermedio.webp", 
+      image: "/illustration-plan-intermedio.png", 
       features: [
         "12 PUBLICACIONES MENSUALES CON SUBIDA DE HISTORIAS",
         "4 PUBLICIDADES",
@@ -32,7 +32,7 @@ export function PricingPlans() {
       title: "Plan profesional",
       // Color Rosado/Rojo exacto del texto en la imagen
       titleColor: "text-[#E6A4B4]", 
-      image: "/plan-profesional.png", 
+      image: "/illustration-plan-profesional.png", 
       features: [
         "12 PUBLICACIONES MENSUALES (6 REELS + 6 CARRUSELES) CON SUBIDA DE HISTORIAS",
         "GESTIÓN DE COMUNIDAD",

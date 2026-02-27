@@ -22,15 +22,21 @@
             {% render 'icon-x' %}
           </button>
 
-          {% if block.settings.modal_image != blank %}
-            <div class="menta-modal__image">
+          <div class="menta-modal__image">
+            {% if block.settings.modal_image != blank %}
               <img
                 src="{{ block.settings.modal_image | image_url: width: 600 }}"
                 alt="{{ block.settings.title }}"
                 loading="lazy"
               >
-            </div>
-          {% endif %}
+            {% elsif block.settings.fallback_illustration != blank %}
+              <img
+                src="{{ block.settings.fallback_illustration | asset_url }}"
+                alt="{{ block.settings.title }}"
+                loading="lazy"
+              >
+            {% endif %}
+          </div>
 
           <h3 class="menta-modal__title" style="color: {{ block.settings.color }};">
             {{ block.settings.title }}
@@ -80,6 +86,12 @@
           "type": "image_picker",
           "id": "modal_image",
           "label": "Imagen del modal"
+        },
+        {
+          "type": "text",
+          "id": "fallback_illustration",
+          "label": "Ilustración incluida (nombre archivo)",
+          "info": "Nombre del archivo en assets/ (ej: illustration-branding.png)"
         },
         {
           "type": "checkbox",

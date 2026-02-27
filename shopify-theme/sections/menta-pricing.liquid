@@ -12,6 +12,13 @@
                 class="menta-pricing__card-img"
                 loading="lazy"
               >
+            {% elsif block.settings.fallback_illustration != blank %}
+              <img
+                src="{{ block.settings.fallback_illustration | asset_url }}"
+                alt="{{ block.settings.title }}"
+                class="menta-pricing__card-img"
+                loading="lazy"
+              >
             {% else %}
               <div class="menta-pricing__card-placeholder">
                 Ilustración {{ block.settings.title }}
@@ -64,6 +71,12 @@
           "type": "image_picker",
           "id": "image",
           "label": "Ilustración del plan"
+        },
+        {
+          "type": "text",
+          "id": "fallback_illustration",
+          "label": "Ilustración incluida (nombre archivo)",
+          "info": "Nombre del archivo en assets/ (ej: illustration-plan-inicial.png)"
         },
         {
           "type": "textarea",

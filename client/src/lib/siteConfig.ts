@@ -64,6 +64,7 @@ export const siteConfig = {
       description:
         "Proceso estratégico de construir, gestionar y desarrollar una marca...",
       color: "blue",
+      illustration: "/illustration-branding.png",
     },
     {
       id: "web",
@@ -71,6 +72,7 @@ export const siteConfig = {
       question: "¿Te imaginas una página web que materialice tu visión?",
       description: "Creamos experiencias digitales excepcionales...",
       color: "green",
+      illustration: "/illustration-web.png",
     },
     {
       id: "redes",
@@ -78,6 +80,7 @@ export const siteConfig = {
       question: "¿Quieres que tu marca brille en redes sociales?",
       description: "Gestionamos tus redes sociales de manera integral...",
       color: "terracotta",
+      illustration: "/illustration-redes.png",
     },
     {
       id: "metaads",
@@ -85,6 +88,7 @@ export const siteConfig = {
       question: "¿Quieres maximizar el alcance de tu marca con publicidad efectiva?",
       description: "Gestionamos campañas publicitarias en Meta (Facebook e Instagram) para alcanzar a tu audiencia ideal con estrategias optimizadas que generan resultados medibles.",
       color: "blue",
+      illustration: "/illustration-branding.png",
     },
   ],
 
@@ -135,6 +139,7 @@ export interface Service {
   question: string;
   description: string;
   color: ServiceColor;
+  illustration: string;
 }
 
 export interface Plan {

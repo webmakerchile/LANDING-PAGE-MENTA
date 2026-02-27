@@ -73,15 +73,11 @@ export function ServicesGrid() {
               <div className="flex flex-col items-center text-center">
                 {/* Ilustración */}
                 <div className="mb-6 h-36 w-full flex items-center justify-center">
-                   {/* Usa las ilustraciones recortadas aquí */}
                    <img 
-                      src={`/service-${selectedService.id}.png`} 
+                      src={selectedService.illustration} 
                       alt={selectedService.title} 
-                      className="h-full object-contain" 
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                        e.currentTarget.parentElement.innerHTML = '<div class="text-gray-300">Ilustración</div>';
-                      }}
+                      className="h-full object-contain"
+                      data-testid={`img-service-illustration-${selectedService.id}`}
                    />
                 </div>
 
