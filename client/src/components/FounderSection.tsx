@@ -16,30 +16,12 @@ export function FounderSection() {
             transition={{ duration: 0.8 }}
             className="relative h-[500px] flex items-end justify-center lg:justify-start"
           >
-            {/* Decoración: Flor detrás */}
-            <div className="absolute top-10 left-10 w-40 h-40 opacity-80 z-0 rotate-[-15deg]">
-               <svg viewBox="0 0 100 100" className="w-full h-full fill-[#FFF5F5]">
-                 <path d="M50 0 C60 20 80 20 100 50 C80 80 60 80 50 100 C40 80 20 80 0 50 C20 20 40 20 50 0 Z" />
-               </svg>
-            </div>
-
-            {/* FOTO PRINCIPAL: Isidora escribiendo */}
             <img 
               src="/fundadora.webp" 
               alt="Isidora Fundadora" 
               className="relative z-10 max-h-full object-contain drop-shadow-2xl"
               style={{ maskImage: 'linear-gradient(to bottom, black 80%, transparent 100%)' }}
             />
-
-            {/* Flecha Garabato Superior Izquierda */}
-            <svg className="absolute top-20 -left-6 w-24 h-24 text-[#1a1a1a] z-20 hidden md:block" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M20,80 Q10,50 40,20 L35,25 M40,20 L35,15" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-
-             {/* Flecha Garabato Inferior Derecha (apuntando al texto) */}
-             <svg className="absolute bottom-10 -right-10 w-32 h-32 text-[#1a1a1a] z-20 hidden md:block rotate-12" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M10,10 Q50,50 90,90 M80,90 L90,90 L90,80" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
           </motion.div>
 
           {/* COLUMNA DERECHA: TEXTO */}
@@ -69,16 +51,6 @@ export function FounderSection() {
                 Somos socio estratégico comprometido con el crecimiento de las empresas, aportando pasión, creatividad y experiencia para lograr un éxito sostenible en el dinámico entorno digital.
               </p>
             </div>
-
-            {/* Flecha Garabato Decorativa Superior Derecha */}
-            <svg className="absolute -top-10 right-0 w-40 h-20 text-[#1a1a1a] z-0 opacity-80" viewBox="0 0 200 100" fill="none" stroke="currentColor" strokeWidth="1.5">
-               <path d="M10,50 Q50,10 90,50 T180,50 L170,40 M180,50 L170,60" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-
-            {/* Garabato espiral abajo */}
-            <svg className="absolute -bottom-20 right-20 w-24 h-24 text-[#1a1a1a] z-0" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2">
-               <path d="M50,50 m-40,0 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0" strokeDasharray="10 15" strokeLinecap="round" />
-            </svg>
 
           </motion.div>
         </div>

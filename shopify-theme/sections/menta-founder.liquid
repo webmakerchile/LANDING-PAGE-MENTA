@@ -3,12 +3,6 @@
     <div class="menta-founder__grid">
 
       <div class="menta-founder__image-col">
-        <div class="menta-founder__flower-decor">
-          <svg viewBox="0 0 100 100" class="menta-founder__flower-svg">
-            <path d="M50 0 C60 20 80 20 100 50 C80 80 60 80 50 100 C40 80 20 80 0 50 C20 20 40 20 50 0 Z" />
-          </svg>
-        </div>
-
         {% if section.settings.image != blank %}
           <img
             src="{{ section.settings.image | image_url: width: 800 }}"
