@@ -8,8 +8,11 @@
 
   <nav class="menta-nav">
     <div class="menta-nav__logo" onclick="mentaScrollTo('#home')">
-      <h1 class="menta-nav__logo-text">{{ section.settings.logo_text }}</h1>
-      <span class="menta-nav__logo-slogan">{{ section.settings.slogan }}</span>
+      {% if section.settings.logo_image != blank %}
+        <img src="{{ section.settings.logo_image | image_url: width: 300 }}" alt="{{ section.settings.logo_text }}" class="menta-nav__logo-img">
+      {% else %}
+        <img src="{{ 'menta-logo.png' | asset_url }}" alt="{{ section.settings.logo_text }}" class="menta-nav__logo-img">
+      {% endif %}
     </div>
 
     <ul class="menta-nav__menu">
@@ -70,16 +73,15 @@
   "name": "Navegación",
   "settings": [
     {
-      "type": "text",
-      "id": "logo_text",
-      "label": "Texto del Logo",
-      "default": "Menta."
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logo (imagen)"
     },
     {
       "type": "text",
-      "id": "slogan",
-      "label": "Slogan",
-      "default": "Pensamos distinto, creamos mejor."
+      "id": "logo_text",
+      "label": "Texto alternativo del Logo",
+      "default": "Menta - Pensamos distinto, creamos mejor."
     },
     {
       "type": "text",

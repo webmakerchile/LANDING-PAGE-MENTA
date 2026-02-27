@@ -90,21 +90,10 @@ ul {
   cursor: pointer;
 }
 
-.menta-nav__logo-text {
-  font-size: 32px;
-  font-weight: 700;
-  color: var(--menta-green);
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.menta-nav__logo-slogan {
-  font-size: 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: var(--menta-green);
-  margin-top: 4px;
-  font-weight: 500;
+.menta-nav__logo-img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
 }
 
 .menta-nav__menu {
@@ -996,28 +985,15 @@ ul {
   opacity: 1;
 }
 
-.menta-clients__logo-img {
-  max-height: 48px;
-  width: auto;
-  object-fit: contain;
-}
-
-.menta-clients__logo-placeholder {
-  height: 32px;
-  width: 128px;
-  background: rgba(200,200,200,0.3);
-  border-radius: 4px;
+.menta-clients__image-wrap {
   display: flex;
-  align-items: center;
   justify-content: center;
 }
 
-.menta-clients__logo-placeholder span {
-  font-size: 10px;
-  font-weight: 700;
-  color: #aaa;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+.menta-clients__all-logos {
+  width: 100%;
+  max-width: 1024px;
+  object-fit: contain;
 }
 
 @media (min-width: 768px) {

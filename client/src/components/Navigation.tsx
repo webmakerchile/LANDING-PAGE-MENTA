@@ -27,14 +27,13 @@ export function Navigation() {
       {/* 2. Navegación Principal */}
       <nav className="flex items-center justify-between px-6 md:px-12 py-4 bg-white border-b border-gray-100">
 
-        {/* Logo y Slogan  */}
-        <div className="flex flex-col cursor-pointer" onClick={() => scrollToSection('#home')}>
-          <h1 className="text-3xl md:text-4xl font-bold text-[#B2C9AD] leading-none tracking-tight">
-            Menta. 
-          </h1>
-          <span className="text-[8px] uppercase tracking-[0.2em] text-[#B2C9AD] mt-1 font-medium">
-            Pensamos distinto, creamos mejor.
-          </span>
+        {/* Logo  */}
+        <div className="cursor-pointer" onClick={() => scrollToSection('#home')}>
+          <img 
+            src="/menta-logo.png" 
+            alt="Menta - Pensamos distinto, creamos mejor." 
+            className="h-12 md:h-14 w-auto object-contain"
+          />
         </div>
 
         {/* Menú Centrado (Desktop)  */}

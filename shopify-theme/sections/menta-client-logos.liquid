@@ -5,23 +5,22 @@
       <h2 class="menta-clients__title">{{ section.settings.title }}</h2>
     </div>
 
-    <div class="menta-clients__grid">
-      {% for block in section.blocks %}
-        <div class="menta-clients__logo" {{ block.shopify_attributes }}>
-          {% if block.settings.logo != blank %}
-            <img
-              src="{{ block.settings.logo | image_url: width: 200 }}"
-              alt="{{ block.settings.alt_text | default: 'Cliente' }}"
-              class="menta-clients__logo-img"
-              loading="lazy"
-            >
-          {% else %}
-            <div class="menta-clients__logo-placeholder">
-              <span>LOGO</span>
-            </div>
-          {% endif %}
-        </div>
-      {% endfor %}
+    <div class="menta-clients__image-wrap">
+      {% if section.settings.logos_image != blank %}
+        <img
+          src="{{ section.settings.logos_image | image_url: width: 1200 }}"
+          alt="{{ section.settings.title }}"
+          class="menta-clients__all-logos"
+          loading="lazy"
+        >
+      {% else %}
+        <img
+          src="{{ 'logos-clientes.jpg' | asset_url }}"
+          alt="{{ section.settings.title }}"
+          class="menta-clients__all-logos"
+          loading="lazy"
+        >
+      {% endif %}
     </div>
 
   </div>
@@ -36,25 +35,11 @@
       "id": "title",
       "label": "Título",
       "default": "Marcas que han confiado en nuestra agencia"
-    }
-  ],
-  "blocks": [
+    },
     {
-      "type": "logo",
-      "name": "Logo de cliente",
-      "settings": [
-        {
-          "type": "image_picker",
-          "id": "logo",
-          "label": "Logo"
-        },
-        {
-          "type": "text",
-          "id": "alt_text",
-          "label": "Texto alternativo",
-          "default": "Cliente"
-        }
-      ]
+      "type": "image_picker",
+      "id": "logos_image",
+      "label": "Imagen con todos los logos"
     }
   ]
 }
