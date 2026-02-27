@@ -21,9 +21,12 @@ export function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-2xl font-bold text-menta-green mb-4" data-testid="text-footer-logo">
-              MENTA
-            </h3>
+            <img 
+              src="/menta-logo.png" 
+              alt="Menta" 
+              className="h-14 w-auto object-contain mb-4"
+              data-testid="img-footer-logo"
+            />
             <p className="text-background/70 text-sm leading-relaxed">
               Agencia de marketing digital especializada en transformar ideas en experiencias digitales excepcionales.
             </p>

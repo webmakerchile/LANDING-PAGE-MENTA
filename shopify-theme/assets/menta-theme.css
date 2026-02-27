@@ -1219,10 +1219,10 @@ ul {
   margin-bottom: 48px;
 }
 
-.menta-footer__logo {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--menta-green);
+.menta-footer__logo-img {
+  height: 56px;
+  width: auto;
+  object-fit: contain;
   margin-bottom: 16px;
 }
 
