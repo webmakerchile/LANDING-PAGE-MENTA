@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "menta-page",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

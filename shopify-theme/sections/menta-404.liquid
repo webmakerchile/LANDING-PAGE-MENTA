@@ -1,0 +1,36 @@
+<section class="menta-404" style="padding: 160px 24px 120px; text-align: center; font-family: 'Montserrat', sans-serif; min-height: 60vh; display: flex; align-items: center; justify-content: center;">
+  <div style="max-width: 600px; margin: 0 auto;">
+    <h1 style="font-size: 48px; font-weight: 700; color: #B2C9AD; margin-bottom: 16px;">404</h1>
+    <h2 style="font-size: 24px; font-weight: 700; color: #1a1a1a; margin-bottom: 24px;">{{ section.settings.title }}</h2>
+    <p style="font-size: 16px; color: #666; margin-bottom: 32px; line-height: 1.6;">{{ section.settings.message }}</p>
+    <a href="/" style="display: inline-block; background: #B5C7D3; color: #1a1a1a; padding: 14px 40px; border-radius: 9999px; font-weight: 700; font-size: 14px; text-decoration: none; transition: all 0.3s;">
+      {{ section.settings.button_text }}
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Página 404",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Página no encontrada"
+    },
+    {
+      "type": "textarea",
+      "id": "message",
+      "label": "Mensaje",
+      "default": "Lo sentimos, la página que buscas no existe o ha sido movida."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Texto del botón",
+      "default": "Volver al inicio"
+    }
+  ]
+}
+{% endschema %}
