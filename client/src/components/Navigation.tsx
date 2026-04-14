@@ -1,21 +1,29 @@
 import React, { useState } from 'react';
 import { Instagram, Menu, X } from 'lucide-react';
-import { Link } from 'wouter';
+import { Link, useLocation } from 'wouter';
 
 export function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [location, navigate] = useLocation();
 
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+  const scrollToSection = (anchor: string) => {
     setIsMobileMenuOpen(false);
+    const isHome = location === '/' || location === '';
+    if (isHome) {
+      const element = document.querySelector(anchor);
+      if (element) element.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigate('/');
+      setTimeout(() => {
+        const element = document.querySelector(anchor);
+        if (element) element.scrollIntoView({ behavior: 'smooth' });
+      }, 300);
+    }
   };
 
   return (
     <header className="w-full font-sans fixed top-0 z-50 bg-white">
-      {/* 1. Franja Superior (Banner de Anuncio)  */}
+      {/* Franja Superior */}
       <div className="w-full bg-[#B5C7D3] py-2 text-center">
         <p className="text-[10px] md:text-xs font-bold tracking-widest text-[#1a1a1a]">
           BUSCAMOS MARCAS DISPUESTAS 
@@ -25,10 +33,10 @@ export function Navigation() {
         </p>
       </div>
 
-      {/* 2. Navegación Principal */}
+      {/* Navegación Principal */}
       <nav className="flex items-center justify-between px-6 md:px-12 py-4 bg-white border-b border-gray-100">
 
-        {/* Logo  */}
+        {/* Logo */}
         <div className="cursor-pointer" onClick={() => scrollToSection('#home')}>
           <img 
             src="/menta-logo.png" 
@@ -37,14 +45,14 @@ export function Navigation() {
           />
         </div>
 
-        {/* Menú Centrado (Desktop)  */}
+        {/* Menú Desktop */}
         <ul className="hidden lg:flex items-center gap-8 text-[12px] font-bold text-[#2d2d2d] tracking-wider">
-          <li onClick={() => scrollToSection('#home')} className="cursor-pointer hover:text-gray-500 transition-colors">HOME </li>
-          <li onClick={() => scrollToSection('#planes')} className="cursor-pointer hover:text-gray-500 transition-colors">PLANES </li>
-          <li onClick={() => scrollToSection('#servicios')} className="cursor-pointer hover:text-gray-500 transition-colors">SERVICIOS </li>
-          <li onClick={() => scrollToSection('#nosotros')} className="cursor-pointer hover:text-gray-500 transition-colors">NOSOTROS </li>
+          <li onClick={() => scrollToSection('#home')} className="cursor-pointer hover:text-gray-500 transition-colors">HOME</li>
+          <li onClick={() => scrollToSection('#planes')} className="cursor-pointer hover:text-gray-500 transition-colors">PLANES</li>
+          <li onClick={() => scrollToSection('#servicios')} className="cursor-pointer hover:text-gray-500 transition-colors">SERVICIOS</li>
+          <li onClick={() => scrollToSection('#nosotros')} className="cursor-pointer hover:text-gray-500 transition-colors">NOSOTROS</li>
           <li onClick={() => scrollToSection('#contacto')} className="cursor-pointer hover:text-[#A34343] transition-colors border-b-2 border-transparent hover:border-[#1a1a1a]">
-            TRABAJEMOS JUNTOS 
+            TRABAJEMOS JUNTOS
           </li>
           <li>
             <Link href="/blog" className="cursor-pointer hover:text-gray-500 transition-colors">BLOG</Link>
@@ -56,14 +64,13 @@ export function Navigation() {
           <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="text-black hover:opacity-70 transition-opacity">
             <Instagram size={24} strokeWidth={1.5} />
           </a>
-          {/* Botón Hamburguesa para Mobile */}
           <button className="lg:hidden" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
             {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
         </div>
       </nav>
 
-      {/* Menú Mobile Desplegable */}
+      {/* Menú Mobile */}
       {isMobileMenuOpen && (
         <div className="lg:hidden bg-white w-full py-4 px-6 border-b shadow-lg animate-in slide-in-from-top">
           <ul className="flex flex-col gap-4 text-sm font-bold tracking-widest text-[#2d2d2d]">
