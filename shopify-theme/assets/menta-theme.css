@@ -205,84 +205,48 @@ ul {
    HERO
    ======================================== */
 .menta-hero {
-  padding-top: 120px;
-  background: #fff;
   overflow: hidden;
+  background: #fff;
 }
 
-.menta-hero__container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-.menta-hero__grid {
-  display: grid;
-  gap: 48px;
-  align-items: center;
-  margin-bottom: 64px;
-}
-
-.menta-hero__image {
-  display: flex;
-  justify-content: center;
-}
-
-.menta-hero__img {
+/* Banner full-width */
+.menta-hero__banner-wrap {
+  position: relative;
   width: 100%;
-  max-width: 550px;
 }
 
-.menta-hero__text {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.menta-hero__title {
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--menta-dark);
-  letter-spacing: -0.02em;
-}
-
-.menta-hero__description {
-  font-size: 16px;
-  color: var(--menta-gray);
-  line-height: 1.7;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.menta-hero__brand {
-  color: #000;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: -0.03em;
+.menta-hero__banner-img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  max-height: 80vh;
+  min-height: 360px;
 }
 
 .menta-hero__cta-wrap {
+  position: absolute;
+  bottom: 32px;
+  left: 0;
+  right: 0;
   display: flex;
   justify-content: center;
-  position: relative;
-  z-index: 20;
-  margin-bottom: -32px;
+  z-index: 10;
 }
 
 .menta-hero__cta {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  background: var(--menta-blue);
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(6px);
   color: var(--menta-dark);
-  padding: 16px 40px;
+  padding: 16px 32px;
   border-radius: 9999px;
   font-weight: 700;
   font-size: 15px;
   transition: all 0.3s;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
 }
 
 .menta-hero__cta:hover {
@@ -290,31 +254,32 @@ ul {
   color: #fff;
 }
 
-.menta-hero__banner {
+/* Franja verde */
+.menta-hero__green-band {
   background: var(--menta-green);
-  padding: 96px 24px 112px;
+  padding: 80px 24px 96px;
   text-align: center;
 }
 
-.menta-hero__banner-title {
+.menta-hero__band-title {
   color: #fff;
-  font-size: 34px;
+  font-size: 28px;
   font-weight: 700;
   max-width: 56rem;
   margin: 0 auto 32px;
-  line-height: 1.15;
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
-.menta-hero__banner-text {
+.menta-hero__band-text {
   max-width: 48rem;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 24px;
 }
 
-.menta-hero__banner-text p {
+.menta-hero__band-text p {
   color: #fff;
   font-size: 15px;
   line-height: 1.7;
@@ -322,28 +287,17 @@ ul {
 }
 
 @media (min-width: 1024px) {
-  .menta-hero__grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .menta-hero__image {
-    justify-content: flex-start;
-  }
-
-  .menta-hero__title {
+  .menta-hero__band-title {
     font-size: 44px;
   }
 
-  .menta-hero__description {
-    font-size: 17px;
-  }
-
-  .menta-hero__banner-title {
-    font-size: 48px;
-  }
-
-  .menta-hero__banner-text p {
+  .menta-hero__band-text p {
     font-size: 18px;
+  }
+
+  .menta-hero__cta {
+    font-size: 16px;
+    padding: 18px 40px;
   }
 }
 

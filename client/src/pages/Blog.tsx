@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
-import { Link } from "wouter";
+import { useLocation } from "wouter";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 
@@ -32,6 +32,8 @@ const posts = [
 ];
 
 export default function Blog() {
+  const [, navigate] = useLocation();
+
   return (
     <div className="min-h-screen bg-white font-['Montserrat']">
       <Navigation />
@@ -66,7 +68,7 @@ export default function Blog() {
             >
               {/* Color block header */}
               <div className={`${post.color} h-40 flex items-center justify-center`}>
-                <img src="/menta-logo.png" alt="Menta" className="h-10 opacity-30" />
+                <span className="text-white text-5xl font-black opacity-20 select-none">M</span>
               </div>
 
               <div className="p-6 flex flex-col flex-1">
@@ -101,17 +103,17 @@ export default function Blog() {
           className="mt-20 text-center bg-[#FFF5F5] rounded-2xl p-12"
         >
           <p className="text-[16px] text-[#999] mb-6">
-            Próximamente publicaremos más artículos sobre marketing digital, branding y diseño web.
+            Próximamente publicaremos más artículos sobre marketing digital, branding y diseño web.<br />
+            En la tienda Shopify podrás crear y publicar nuevos artículos directamente desde el panel de administración.
           </p>
-          <Link href="/">
-            <button
-              className="inline-flex items-center gap-2 bg-[#A34343] text-white px-6 py-3 rounded-full font-bold text-[14px] hover:opacity-90 transition-opacity"
-              data-testid="button-back-home"
-            >
-              <ArrowLeft size={16} />
-              Volver al inicio
-            </button>
-          </Link>
+          <button
+            onClick={() => navigate("/")}
+            className="inline-flex items-center gap-2 bg-[#A34343] text-white px-6 py-3 rounded-full font-bold text-[14px] hover:opacity-90 transition-opacity"
+            data-testid="button-back-home"
+          >
+            <ArrowLeft size={16} />
+            Volver al inicio
+          </button>
         </motion.div>
       </section>
 
