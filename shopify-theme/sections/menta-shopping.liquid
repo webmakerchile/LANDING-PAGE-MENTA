@@ -1,0 +1,100 @@
+<section class="menta-shopping">
+  <div class="menta-shopping__hero">
+    <div class="menta-shopping__hero-content">
+      <h1 class="menta-shopping__hero-title">{{ section.settings.title }}</h1>
+      <p class="menta-shopping__hero-subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+  </div>
+
+  <div class="menta-shopping__container">
+
+    {% if section.settings.coming_soon %}
+      <div class="menta-shopping__coming-soon">
+        <div class="menta-shopping__coming-soon-icon">
+          <img src="{{ 'illustration-branding.png' | asset_url }}" alt="Próximamente" class="menta-shopping__coming-img">
+        </div>
+        <h2 class="menta-shopping__coming-title">{{ section.settings.coming_soon_title }}</h2>
+        <p class="menta-shopping__coming-text">{{ section.settings.coming_soon_text }}</p>
+        <a href="#contacto" class="menta-shopping__coming-cta">{{ section.settings.cta_text }}</a>
+      </div>
+    {% else %}
+      {% if collections.all.products_count > 0 %}
+        <div class="menta-shopping__grid">
+          {% for product in collections.all.products limit: 12 %}
+            <div class="menta-shopping__product">
+              <a href="{{ product.url }}" class="menta-shopping__product-img-wrap">
+                {% if product.featured_image %}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 500 }}"
+                    alt="{{ product.featured_image.alt | default: product.title }}"
+                    class="menta-shopping__product-img"
+                    loading="lazy"
+                  >
+                {% endif %}
+              </a>
+              <div class="menta-shopping__product-info">
+                <h3 class="menta-shopping__product-title">{{ product.title }}</h3>
+                <p class="menta-shopping__product-price">{{ product.price | money }}</p>
+                <a href="{{ product.url }}" class="menta-shopping__product-btn">Ver producto</a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="menta-shopping__coming-soon">
+          <div class="menta-shopping__coming-soon-icon">
+            <img src="{{ 'illustration-branding.png' | asset_url }}" alt="Próximamente" class="menta-shopping__coming-img">
+          </div>
+          <h2 class="menta-shopping__coming-title">{{ section.settings.coming_soon_title }}</h2>
+          <p class="menta-shopping__coming-text">{{ section.settings.coming_soon_text }}</p>
+          <a href="#contacto" class="menta-shopping__coming-cta">{{ section.settings.cta_text }}</a>
+        </div>
+      {% endif %}
+    {% endif %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shopping",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título de la página",
+      "default": "Shopping Menta"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "Recursos y herramientas para potenciar tu marca"
+    },
+    {
+      "type": "checkbox",
+      "id": "coming_soon",
+      "label": "Mostrar modo Próximamente",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "coming_soon_title",
+      "label": "Título Próximamente",
+      "default": "¡Muy pronto!"
+    },
+    {
+      "type": "textarea",
+      "id": "coming_soon_text",
+      "label": "Texto Próximamente",
+      "default": "Estamos preparando algo increíble para ti. Pronto encontrarás templates, guías y recursos digitales para llevar tu marca al siguiente nivel."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Texto del botón",
+      "default": "Contáctanos"
+    }
+  ]
+}
+{% endschema %}

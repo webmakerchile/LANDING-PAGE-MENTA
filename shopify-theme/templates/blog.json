@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "blog-listing": {
+      "type": "menta-blog-listing",
+      "settings": {
+        "title": "Nuestro Blog",
+        "subtitle": "Consejos, tendencias y novedades del mundo digital",
+        "articles_per_page": 6
+      }
+    }
+  },
+  "order": ["blog-listing"]
+}

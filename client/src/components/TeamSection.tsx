@@ -108,7 +108,7 @@ export function TeamSection() {
                 {/* Detalles extra */}
                 <div className="text-[#333] text-[15px] leading-snug space-y-1">
                   {member.details.map((line, i) => (
-                    <p key={i} className={i === 0 && member.details.length > 1 ? "text-[#A34343] font-bold uppercase mb-1" : ""}>
+                    <p key={i} className={i === 0 && member.details.length > 1 ? "text-[#333333] font-bold uppercase mb-1" : ""}>
                       {line}
                     </p>
                   ))}

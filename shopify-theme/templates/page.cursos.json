@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "cursos": {
+      "type": "menta-cursos",
+      "settings": {
+        "title": "Cursos Menta",
+        "subtitle": "Aprende marketing digital con quienes lo viven a diario",
+        "coming_soon": true,
+        "coming_soon_title": "Cursos en camino",
+        "coming_soon_text": "Estamos creando cursos de marketing digital, redes sociales y branding para que puedas potenciar tu marca con las herramientas que usamos a diario.",
+        "cta_text": "Avísame cuando estén disponibles"
+      }
+    }
+  },
+  "order": ["cursos"]
+}

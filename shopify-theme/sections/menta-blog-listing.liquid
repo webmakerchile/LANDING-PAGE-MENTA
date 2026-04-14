@@ -1,0 +1,106 @@
+<section class="menta-blog">
+  <div class="menta-blog__container">
+
+    <div class="menta-blog__header">
+      <h1 class="menta-blog__title">{{ section.settings.title }}</h1>
+      {% if section.settings.subtitle != blank %}
+        <p class="menta-blog__subtitle">{{ section.settings.subtitle }}</p>
+      {% endif %}
+    </div>
+
+    {% paginate blog.articles by section.settings.articles_per_page %}
+
+      {% if blog.articles.size > 0 %}
+        <div class="menta-blog__grid">
+          {% for article in blog.articles %}
+            <article class="menta-blog__card">
+
+              {% if article.image %}
+                <a href="{{ article.url }}" class="menta-blog__card-img-wrap">
+                  <img
+                    src="{{ article.image | image_url: width: 600 }}"
+                    alt="{{ article.image.alt | default: article.title }}"
+                    class="menta-blog__card-img"
+                    loading="lazy"
+                  >
+                </a>
+              {% else %}
+                <a href="{{ article.url }}" class="menta-blog__card-img-wrap menta-blog__card-img-wrap--placeholder">
+                  <div class="menta-blog__card-img-placeholder">
+                    <img src="{{ 'menta-logo.png' | asset_url }}" alt="Menta" class="menta-blog__placeholder-logo">
+                  </div>
+                </a>
+              {% endif %}
+
+              <div class="menta-blog__card-body">
+                <div class="menta-blog__card-meta">
+                  <span class="menta-blog__card-date">{{ article.published_at | date: "%d %b %Y" }}</span>
+                  {% if article.tags.size > 0 %}
+                    <span class="menta-blog__card-tag">{{ article.tags.first }}</span>
+                  {% endif %}
+                </div>
+
+                <h2 class="menta-blog__card-title">
+                  <a href="{{ article.url }}">{{ article.title }}</a>
+                </h2>
+
+                {% if article.excerpt_or_content != blank %}
+                  <p class="menta-blog__card-excerpt">
+                    {{ article.excerpt_or_content | strip_html | truncate: 160 }}
+                  </p>
+                {% endif %}
+
+                <a href="{{ article.url }}" class="menta-blog__card-cta">
+                  Leer más →
+                </a>
+              </div>
+
+            </article>
+          {% endfor %}
+        </div>
+
+        {% if paginate.pages > 1 %}
+          <div class="menta-blog__pagination">
+            {{ paginate | default_pagination }}
+          </div>
+        {% endif %}
+
+      {% else %}
+        <div class="menta-blog__empty">
+          <p>Pronto publicaremos contenido increíble. ¡Vuelve pronto!</p>
+        </div>
+      {% endif %}
+
+    {% endpaginate %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog - Listado",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título",
+      "default": "Nuestro Blog"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "Consejos, tendencias y novedades del mundo digital"
+    },
+    {
+      "type": "range",
+      "id": "articles_per_page",
+      "label": "Artículos por página",
+      "min": 3,
+      "max": 12,
+      "step": 3,
+      "default": 6
+    }
+  ]
+}
+{% endschema %}

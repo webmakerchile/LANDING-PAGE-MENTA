@@ -1,0 +1,46 @@
+<article class="menta-article">
+  <div class="menta-article__container">
+
+    <div class="menta-article__header">
+      <div class="menta-article__meta">
+        <a href="{{ blog.url }}" class="menta-article__back">← Volver al Blog</a>
+        <span class="menta-article__date">{{ article.published_at | date: "%d %B %Y" }}</span>
+      </div>
+
+      <h1 class="menta-article__title">{{ article.title }}</h1>
+
+      {% if article.tags.size > 0 %}
+        <div class="menta-article__tags">
+          {% for tag in article.tags %}
+            <span class="menta-article__tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if article.image %}
+      <div class="menta-article__hero-img">
+        <img
+          src="{{ article.image | image_url: width: 1200 }}"
+          alt="{{ article.image.alt | default: article.title }}"
+          loading="eager"
+        >
+      </div>
+    {% endif %}
+
+    <div class="menta-article__body rte">
+      {{ article.content }}
+    </div>
+
+    <div class="menta-article__footer">
+      <a href="{{ blog.url }}" class="menta-article__back-btn">← Ver más artículos</a>
+    </div>
+
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Artículo de Blog"
+}
+{% endschema %}

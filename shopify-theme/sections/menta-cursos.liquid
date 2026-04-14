@@ -1,0 +1,145 @@
+<section class="menta-cursos">
+  <div class="menta-cursos__hero">
+    <div class="menta-cursos__hero-content">
+      <h1 class="menta-cursos__hero-title">{{ section.settings.title }}</h1>
+      <p class="menta-cursos__hero-subtitle">{{ section.settings.subtitle }}</p>
+    </div>
+  </div>
+
+  <div class="menta-cursos__container">
+
+    {% if section.settings.coming_soon %}
+      <div class="menta-cursos__coming-soon">
+        <div class="menta-cursos__coming-soon-icon">
+          <img src="{{ 'illustration-web.png' | asset_url }}" alt="Cursos próximamente" class="menta-cursos__coming-img">
+        </div>
+        <h2 class="menta-cursos__coming-title">{{ section.settings.coming_soon_title }}</h2>
+        <p class="menta-cursos__coming-text">{{ section.settings.coming_soon_text }}</p>
+        <a href="#contacto" class="menta-cursos__coming-cta">{{ section.settings.cta_text }}</a>
+      </div>
+    {% else %}
+      <div class="menta-cursos__grid">
+        {% for block in section.blocks %}
+          <div class="menta-cursos__card" {{ block.shopify_attributes }}>
+            <div class="menta-cursos__card-img-wrap">
+              {% if block.settings.image != blank %}
+                <img
+                  src="{{ block.settings.image | image_url: width: 600 }}"
+                  alt="{{ block.settings.title }}"
+                  class="menta-cursos__card-img"
+                  loading="lazy"
+                >
+              {% else %}
+                <div class="menta-cursos__card-img-placeholder"></div>
+              {% endif %}
+            </div>
+            <div class="menta-cursos__card-body">
+              {% if block.settings.badge != blank %}
+                <span class="menta-cursos__card-badge">{{ block.settings.badge }}</span>
+              {% endif %}
+              <h3 class="menta-cursos__card-title">{{ block.settings.title }}</h3>
+              <p class="menta-cursos__card-desc">{{ block.settings.description }}</p>
+              {% if block.settings.price != blank %}
+                <p class="menta-cursos__card-price">{{ block.settings.price }}</p>
+              {% endif %}
+              {% if block.settings.cta_link != blank %}
+                <a href="{{ block.settings.cta_link }}" class="menta-cursos__card-btn">{{ block.settings.cta_text | default: 'Inscribirme' }}</a>
+              {% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cursos",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Título de la página",
+      "default": "Cursos Menta"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtítulo",
+      "default": "Aprende marketing digital con quienes lo viven a diario"
+    },
+    {
+      "type": "checkbox",
+      "id": "coming_soon",
+      "label": "Mostrar modo Próximamente",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "coming_soon_title",
+      "label": "Título Próximamente",
+      "default": "Cursos en camino"
+    },
+    {
+      "type": "textarea",
+      "id": "coming_soon_text",
+      "label": "Texto Próximamente",
+      "default": "Estamos creando cursos de marketing digital, redes sociales y branding para que puedas potenciar tu marca con las herramientas que usamos a diario."
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Texto del botón",
+      "default": "Avísame cuando estén disponibles"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "curso",
+      "name": "Curso",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Imagen del curso"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Etiqueta (ej: Nuevo, Próximamente)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Título del curso",
+          "default": "Nombre del curso"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Descripción",
+          "default": "Descripción breve del curso y lo que aprenderás."
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Precio"
+        },
+        {
+          "type": "url",
+          "id": "cta_link",
+          "label": "Enlace de inscripción"
+        },
+        {
+          "type": "text",
+          "id": "cta_text",
+          "label": "Texto del botón",
+          "default": "Inscribirme"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

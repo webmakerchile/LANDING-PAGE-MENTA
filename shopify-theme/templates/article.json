@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "article-content": {
+      "type": "menta-article",
+      "settings": {}
+    }
+  },
+  "order": ["article-content"]
+}

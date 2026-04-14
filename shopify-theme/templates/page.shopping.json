@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "shopping": {
+      "type": "menta-shopping",
+      "settings": {
+        "title": "Shopping Menta",
+        "subtitle": "Recursos y herramientas para potenciar tu marca",
+        "coming_soon": true,
+        "coming_soon_title": "¡Muy pronto!",
+        "coming_soon_text": "Estamos preparando algo increíble para ti. Pronto encontrarás templates, guías y recursos digitales para llevar tu marca al siguiente nivel.",
+        "cta_text": "Contáctanos"
+      }
+    }
+  },
+  "order": ["shopping"]
+}
