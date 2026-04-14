@@ -1,22 +1,25 @@
 <article class="menta-article">
-  <div class="menta-article__container">
+  <div class="menta-article__header-bg">
+    <div class="menta-article__container">
 
-    <div class="menta-article__header">
+      <a href="{{ blog.url }}" class="menta-article__back">
+        ← Volver al Blog
+      </a>
+
       <div class="menta-article__meta">
-        <a href="{{ blog.url }}" class="menta-article__back">← Volver al Blog</a>
-        <span class="menta-article__date">{{ article.published_at | date: "%d %B %Y" }}</span>
-      </div>
-
-      <h1 class="menta-article__title">{{ article.title }}</h1>
-
-      {% if article.tags.size > 0 %}
-        <div class="menta-article__tags">
+        {% if article.tags.size > 0 %}
           {% for tag in article.tags %}
             <span class="menta-article__tag">{{ tag }}</span>
           {% endfor %}
-        </div>
-      {% endif %}
+        {% endif %}
+        <span class="menta-article__date">{{ article.published_at | date: "%d %b %Y" }}</span>
+      </div>
+
+      <h1 class="menta-article__title">{{ article.title }}</h1>
     </div>
+  </div>
+
+  <div class="menta-article__container menta-article__body-wrap">
 
     {% if article.image %}
       <div class="menta-article__hero-img">
@@ -32,11 +35,41 @@
       {{ article.content }}
     </div>
 
-    <div class="menta-article__footer">
-      <a href="{{ blog.url }}" class="menta-article__back-btn">← Ver más artículos</a>
+    <div class="menta-article__cta-box">
+      <p>¿Te gustó este artículo? Revisa más contenido en nuestro blog.</p>
+      <a href="{{ blog.url }}" class="menta-article__cta-btn">← Ver más artículos</a>
     </div>
 
   </div>
+
+  {% assign other_articles = blog.articles | where: 'handle', article.handle | first %}
+  {% if blog.articles.size > 1 %}
+  <div class="menta-article__related">
+    <div class="menta-article__container">
+      <h2 class="menta-article__related-title">Otros artículos</h2>
+      <div class="menta-article__related-grid">
+        {% for related in blog.articles %}
+          {% unless related.handle == article.handle %}
+            <a href="{{ related.url }}" class="menta-article__related-card">
+              <div class="menta-article__related-card-color"></div>
+              <div class="menta-article__related-card-body">
+                {% if related.tags.size > 0 %}
+                  <span class="menta-article__related-tag">{{ related.tags.first }}</span>
+                {% endif %}
+                <h3 class="menta-article__related-card-title">{{ related.title }}</h3>
+                {% if related.excerpt != blank %}
+                  <p class="menta-article__related-excerpt">{{ related.excerpt | strip_html | truncate: 120 }}</p>
+                {% endif %}
+                <span class="menta-article__related-cta">Leer más →</span>
+              </div>
+            </a>
+          {% endunless %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
 </article>
 
 {% schema %}

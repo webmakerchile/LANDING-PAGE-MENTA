@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import { useLocation, useParams } from "wouter";
@@ -9,6 +10,10 @@ export default function BlogArticle() {
   const params = useParams<{ slug: string }>();
   const [, navigate] = useLocation();
   const post = getPostBySlug(params.slug);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [params.slug]);
 
   if (!post) {
     return (
@@ -27,6 +32,8 @@ export default function BlogArticle() {
       </div>
     );
   }
+
+  const related = blogPosts.filter((p) => p.slug !== post.slug);
 
   return (
     <div className="min-h-screen bg-white font-['Montserrat']">
@@ -61,6 +68,7 @@ export default function BlogArticle() {
       {/* Contenido del artículo */}
       <section className="max-w-3xl mx-auto px-6 py-16">
         <motion.div
+          key={post.slug}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
@@ -69,12 +77,7 @@ export default function BlogArticle() {
         />
 
         {/* CTA al final */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="mt-16 bg-[#FFF5F5] rounded-2xl p-10 text-center"
-        >
+        <div className="mt-16 bg-[#FFF5F5] rounded-2xl p-10 text-center">
           <p className="text-[15px] text-[#666] mb-6">
             ¿Te gustó este artículo? Revisa más contenido en nuestro blog.
           </p>
@@ -85,29 +88,32 @@ export default function BlogArticle() {
           >
             <ArrowLeft size={16} /> Ver más artículos
           </button>
-        </motion.div>
+        </div>
       </section>
 
       {/* Artículos relacionados */}
       <section className="max-w-6xl mx-auto px-6 pb-20">
         <h2 className="text-[22px] font-bold text-[#1a1a1a] mb-8">Otros artículos</h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          {blogPosts.filter((p) => p.slug !== post.slug).map((related) => (
-            <button
-              key={related.id}
-              onClick={() => navigate(`/blog/${related.slug}`)}
-              className="text-left bg-white rounded-2xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] transition-shadow duration-300 group"
-              data-testid={`card-related-${related.id}`}
+        <div className="grid md:grid-cols-2 gap-6">
+          {related.map((rel) => (
+            <div
+              key={rel.id}
+              onClick={() => navigate(`/blog/${rel.slug}`)}
+              className="flex gap-5 bg-white rounded-2xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] transition-shadow duration-300 cursor-pointer group"
+              data-testid={`card-related-${rel.id}`}
             >
-              <div className={`${related.color} h-24`} />
-              <div className="p-5">
-                <span className="text-[11px] font-bold text-[#B2C9AD] uppercase tracking-wider">{related.tag}</span>
-                <h3 className="text-[15px] font-bold text-[#1a1a1a] mt-1 mb-2 leading-snug group-hover:text-[#A34343] transition-colors">
-                  {related.title}
+              <div className={`${rel.color} w-28 shrink-0`} />
+              <div className="py-5 pr-5">
+                <span className="text-[11px] font-bold text-[#B2C9AD] uppercase tracking-wider">{rel.tag}</span>
+                <h3 className="text-[16px] font-bold text-[#1a1a1a] mt-1 mb-2 leading-snug group-hover:text-[#A34343] transition-colors">
+                  {rel.title}
                 </h3>
-                <span className="text-[12px] font-bold text-[#A34343] uppercase tracking-wider">Leer más →</span>
+                <p className="text-[13px] text-[#888] mb-3 leading-relaxed">{rel.excerpt}</p>
+                <span className="text-[12px] font-bold text-[#A34343] uppercase tracking-wider">
+                  Leer más →
+                </span>
               </div>
-            </button>
+            </div>
           ))}
         </div>
       </section>
