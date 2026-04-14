@@ -38,7 +38,7 @@ export function FounderSection() {
             </h3>
 
             {/* Nombre Gigante Cursiva */}
-            <h2 className="text-[#A34343] text-[90px] md:text-[110px] leading-none font-normal mb-8 ml-[-10px]" style={{ fontFamily: '"Pattaya", cursive' }}>
+            <h2 className="text-[#A34343] text-[90px] md:text-[110px] leading-none font-bold mb-8 ml-[-10px]" style={{ fontFamily: '"Dancing Script", cursive' }}>
               Isidora
             </h2>
 

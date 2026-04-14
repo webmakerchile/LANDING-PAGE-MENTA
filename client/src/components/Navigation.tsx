@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Instagram, Menu, X } from 'lucide-react';
+import { Link } from 'wouter';
 
 export function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -45,6 +46,9 @@ export function Navigation() {
           <li onClick={() => scrollToSection('#contacto')} className="cursor-pointer hover:text-[#A34343] transition-colors border-b-2 border-transparent hover:border-[#1a1a1a]">
             TRABAJEMOS JUNTOS 
           </li>
+          <li>
+            <Link href="/blog" className="cursor-pointer hover:text-gray-500 transition-colors">BLOG</Link>
+          </li>
         </ul>
 
         {/* Redes Sociales e Icono Mobile */}
@@ -68,6 +72,9 @@ export function Navigation() {
             <li onClick={() => scrollToSection('#servicios')}>SERVICIOS</li>
             <li onClick={() => scrollToSection('#nosotros')}>NOSOTROS</li>
             <li onClick={() => scrollToSection('#contacto')}>TRABAJEMOS JUNTOS</li>
+            <li onClick={() => setIsMobileMenuOpen(false)}>
+              <Link href="/blog">BLOG</Link>
+            </li>
           </ul>
         </div>
       )}
