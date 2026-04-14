@@ -1,22 +1,47 @@
 <section id="home" class="menta-hero">
 
-  <div class="menta-hero__banner-wrap">
+  <div
+    class="menta-hero__bg-wrap"
     {% if section.settings.banner_image != blank %}
-      <img
-        src="{{ section.settings.banner_image | image_url: width: 1920 }}"
-        alt="Menta Agencia"
-        class="menta-hero__banner-img"
-        loading="eager"
-      >
+      style="background-image: url('{{ section.settings.banner_image | image_url: width: 1920 }}');"
     {% else %}
-      <img src="{{ 'banner-hero.png' | asset_url }}" alt="Menta Agencia" class="menta-hero__banner-img" loading="eager">
+      style="background-image: url('{{ 'banner-hero.png' | asset_url }}');"
     {% endif %}
+  >
+    <div class="menta-hero__overlay"></div>
 
-    <div class="menta-hero__cta-wrap">
-      <a href="{{ section.settings.cta_link }}" class="menta-hero__cta">
-        {% render 'icon-message-circle' %}
-        {{ section.settings.cta_text }}
-      </a>
+    <div class="menta-hero__container">
+      <div class="menta-hero__grid">
+
+        <div class="menta-hero__image">
+          {% if section.settings.hero_image != blank %}
+            <img
+              src="{{ section.settings.hero_image | image_url: width: 1100 }}"
+              alt="{{ section.settings.hero_image.alt | default: 'Menta Agencia Creativa' }}"
+              class="menta-hero__img"
+              loading="eager"
+            >
+          {% else %}
+            <img src="{{ 'hero.webp' | asset_url }}" alt="Menta Agencia Creativa" class="menta-hero__img" loading="eager">
+          {% endif %}
+        </div>
+
+        <div class="menta-hero__text">
+          <h2 class="menta-hero__title">{{ section.settings.headline }}</h2>
+          <div class="menta-hero__description">
+            <p><strong class="menta-hero__brand">MENTA estudio</strong> {{ section.settings.paragraph_1 }}</p>
+            <p>{{ section.settings.paragraph_2 }}</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="menta-hero__cta-wrap">
+        <a href="{{ section.settings.cta_link }}" class="menta-hero__cta">
+          {% render 'icon-message-circle' %}
+          {{ section.settings.cta_text }}
+        </a>
+      </div>
     </div>
   </div>
 
@@ -37,7 +62,30 @@
     {
       "type": "image_picker",
       "id": "banner_image",
-      "label": "Imagen de Banner Principal (reemplaza el banner de nubes con la M)"
+      "label": "Imagen de fondo del banner (nubes con M)"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Imagen izquierda (ilustración)"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Título Principal",
+      "default": "Menta Agencia, un grupo de apasionados por refrescar marcas!"
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph_1",
+      "label": "Párrafo 1",
+      "default": "ha demostrado ser líder en marketing digital con una sólida experiencia en la transformación de ideas en experiencias digitales excepcionales."
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph_2",
+      "label": "Párrafo 2",
+      "default": "Somos socio estratégico comprometido con el crecimiento de las empresas, aportando pasión, creatividad y experiencia para lograr un éxito sostenible en el dinámico entorno digital."
     },
     {
       "type": "text",
