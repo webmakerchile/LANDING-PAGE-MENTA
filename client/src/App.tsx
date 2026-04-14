@@ -9,18 +9,15 @@ import LandingPage from "@/pages/LandingPage";
 
 // Si aún no tienes creadas estas páginas, puedes comentarlas temporalmente
 import Blog from "@/pages/Blog"; 
+import BlogArticle from "@/pages/BlogArticle";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
-      {/* Ruta principal carga nuestra Landing Page */}
       <Route path="/" component={LandingPage} />
-
-      {/* Rutas adicionales */}
       <Route path="/blog" component={Blog} />
-
-      {/* Ruta 404 por defecto */}
+      <Route path="/blog/:slug" component={BlogArticle} />
       <Route component={NotFound} />
     </Switch>
   );

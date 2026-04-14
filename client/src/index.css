@@ -302,3 +302,51 @@
     inset: -1px;
   }
 }
+/* ========================================
+   BLOG ARTICLE PROSE STYLES
+   ======================================== */
+.prose-menta p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 1.4em;
+}
+
+.prose-menta h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin-top: 2em;
+  margin-bottom: 0.6em;
+  letter-spacing: -0.01em;
+}
+
+.prose-menta ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1.4em;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prose-menta ul li {
+  font-size: 16px;
+  color: #444;
+  line-height: 1.7;
+  padding-left: 1.4em;
+  position: relative;
+}
+
+.prose-menta ul li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: #B2C9AD;
+  font-weight: 700;
+}
+
+.prose-menta strong {
+  color: #1a1a1a;
+  font-weight: 700;
+}
